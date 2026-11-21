@@ -9,6 +9,7 @@ let socialMediaUsersData = []
 const socket = io();
 
 let sensorValue = 0;
+let temperatureMode = 'hot';
 
 const config = {
     type: Phaser.AUTO,
@@ -204,6 +205,7 @@ let visitorText;
  */
 let numOfAIVisitors;
 let numOfAIVisitorsLimit;
+let aiVisitors = [];
 /**
  * VISITOR ANIMATION VARIABLES
  */
@@ -289,6 +291,11 @@ const diagnosisOptions = [
                         id: "verbalResponse",
                         label: "Verbal Response",
                         image: "verbalResponse"
+                    },
+                    {
+                        id: "noResponse2",
+                        label: "No Response",
+                        image: "neutral"
                     }
                 ]
             }
@@ -497,7 +504,7 @@ function create() {
     console.log(fakeSocialMediaUserData);
     console.log(socialMediaUsersData);
 
-
+    // VISITORS
     // SET VISITOR LIMIT FOR THE DAY
     visitorLimit = 5;
     visitorTargetPosX = this.scale.width / 2;
@@ -510,9 +517,11 @@ function create() {
     // CREATE VISITORS FOR THE DAY AND ADD THEM TO AN ARRAY
     createVisitors.call(this);
 
-
     // SET WHICH VISITORS ARE AI
     assignAIVisitors();
+
+    // SET VISITOR TRAITS
+    assignVisitorTraits();
 
     console.log(visitors);
     // WHAT VISITOR NUMBER ARE WE AT
@@ -533,6 +542,10 @@ function create() {
     socket.on("sensorValue", (value) => {
         sensorValue = value;
     });
+    // LISTEN FOR ARDUINO SENSOR VALUES
+    socket.on("buttonPressed", (value) => {
+        temperatureMode = value;
+    });
     // VISITOR TEXT
     visitorText = this.add.text(this.scale.width / 1.5, this.scale.height / 3, 'Hello', { fontSize: '32px', fill: '#ffffff' });
 
@@ -551,15 +564,6 @@ function createVisitors() {
     let previousSocialMediaData = []
     let previousImage = [];
     for (let i = 0; i < visitorLimit; i++) {
-        // // SET A RANDOM IMAGE FOR EACH VISITOR
-        // let randomImage = visitorImages[Math.floor(Math.random() * visitorImages.length)];
-        // // MAKES SURE AN IMAGE DOESNT APPEAR TWICE AND EACH VISITOR IS A DIFFERENT IMAGE
-        // if (typeof previousImage !== "undefined" && previousImage.includes(randomImage)) {
-        //     while (previousImage.includes(randomImage)) {
-        //         randomImage = visitorImages[Math.floor(Math.random() * visitorImages.length)];
-        //     }
-        // }
-        // // let randomName = socialMediaData[Math.floor(Math.random() * socialMediaData.length)].Name;
         let randomUserData = socialMediaUsersData[Math.floor(Math.random() * socialMediaUsersData.length)];
 
         while (previousSocialMediaData.includes(randomUserData)) {
@@ -571,17 +575,15 @@ function createVisitors() {
 
         // PUSH NEW VISITOR CLASS TO VISITOR ARRAY
         visitors.push(new Visitor(this, randomUserData, imageAssets, 0, this.scale.height / 1.5));
-        // previousImage.push(randomImage);
+
         previousSocialMediaData.push(randomUserData);
-        // console.log(visitors[i].name);
     }
 }
 
 
 
-// ASSIGN WHICH VISITORS ARE AI
+// ASSIGN WHICH VISITORS ARE AI AND THEIR TRAITS
 function assignAIVisitors() {
-    let aiVisitors = [];
     // REPEAT THE LOOP FOR THE SET AMT OF AI VISITORS FOR THE DAY
     for (let i = 0; i < numOfAIVisitors; i++) {
         // INITIALLY SET A RANDOM INDEX OF AN AI VISITOR
@@ -593,8 +595,52 @@ function assignAIVisitors() {
         randomAiVisitor.isAi = true;
         aiVisitors.push(randomAiVisitor);
     }
-
 }
+
+// ASSIGN VISITOR TRAITS 
+function assignVisitorTraits() {
+    // console.log(diagnosisOptions[0].columns[1].options[2].id)
+
+    // SET UP AI VISITOR TRAITS
+    for (let aiVisitor of aiVisitors) {
+        let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
+        while (randomFakeData.follow_unfollow_rate <= 249) {
+            randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
+        }
+        aiVisitor.data.temperature = randomFakeData.follow_unfollow_rate;
+        if (aiVisitor.data.temperature > 300) {
+            Object.keys(aiVisitor.traits.temperature).forEach((key, index) => {
+                aiVisitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[2].id;
+            });
+        }
+        else {
+            Object.keys(aiVisitor.traits.temperature).forEach((key, index) => {
+                aiVisitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[1].id;
+            });
+        }
+    }
+    // SET UP HUMAN VISITOR TRAITS
+    for (let visitor of visitors) {
+        if (!visitor.isAi) {
+            let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
+            while (randomFakeData.follow_unfollow_rate > 260) {
+                randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
+            }
+            visitor.data.temperature = randomFakeData.follow_unfollow_rate;
+            if (visitor.data.temperature > 260) {
+                Object.keys(visitor.traits.temperature).forEach((key, index) => {
+                    visitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[1].id;
+                });
+            }
+            else {
+                Object.keys(visitor.traits.temperature).forEach((key, index) => {
+                    visitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[0].id;
+                });
+            };
+        }
+    }
+}
+
 // CONVERT CSV DATA TO JSON
 function convertCSVToJSON(csvFile) {
     let csvText = this.cache.text.get(csvFile);
@@ -1299,17 +1345,34 @@ function temperatureReaction() {
     let green = Math.round(255 * (1 - amount));
     let blue = Math.round(255 * (1 - amount));
 
+    if (temperatureMode == 'hot') {
+        red = 255;
+        blue = Math.round(255 * (1 - amount));
+    }
+    else if (temperatureMode == 'cold') {
+        blue = 255;
+        red = Math.round(255 * (1 - amount));
+    }
     // Convert RGB to a Phaser colour
     let colour = Phaser.Display.Color.GetColor(red, green, blue);
 
     // Apply the tint
     if (typeof activeVisitor !== 'undefined') {
         if (activeVisitor.ready) {
-            activeVisitor.imageContainer.each((child) => {
-                if (child.setTint) {
-                    child.setTint(colour);
-                }
-            });;
+            if (activeVisitor.data.temperature < 300) {
+                activeVisitor.imageContainer.each((child) => {
+                    if (child.setTint) {
+                        child.setTint(colour);
+                    }
+                });
+            }
+            else {
+                activeVisitor.imageContainer.each((child) => {
+                    if (child.setTint) {
+                        child.setTint(0xffffff);
+                    }
+                });
+            }
         }
         else {
             activeVisitor.imageContainer.each((child) => {

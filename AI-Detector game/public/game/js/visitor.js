@@ -60,6 +60,9 @@ export class Visitor {
             if (child.setTint) {
                 child.setTint(0xffffff);
             }
+            scene.textures.get(child).setFilter(
+                Phaser.Textures.FilterMode.NEAREST
+            );
         });
 
         this.sprite.add(this.imageContainer);
@@ -98,6 +101,35 @@ export class Visitor {
             }
 
         };
+
+        // Store character's actual traits
+        this.traits = {
+
+            temperature: {
+                highTemperature: null,
+                lowTemperature: null,
+                normalTemperature: null
+            },
+
+            memory: {
+                easyMemory: null,
+                mediumMemory: null,
+                hardMemory: null
+            },
+
+            shake: {
+                hardShake: null,
+                mediumShake: null,
+                lightShake: null
+            }
+
+        };
+
+        this.data = {
+            temperature: null,
+            memory: null,
+            shake: null
+        }
     }
     //
     activate() {

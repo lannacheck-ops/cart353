@@ -879,6 +879,7 @@ function createDiagnosisColumns() {
 
     // Get the currently selected category
     let category = diagnosisOptions.find(
+        // Find the first item in the diagnosisOption sthat it's id is equal to the currentCategory
         item => item.id === currentCategory
     );
 

@@ -36,9 +36,13 @@ parser.on("data", (data) => {
     // }
 
     const value = Number(data.trim());
+    const strings = data.trim();
 
     if (Number.isFinite(value) && value >= 0 && value <= 1023) {
         io.emit("sensorValue", value);
+    }
+    if (strings == 'hot' || strings == 'cold') {
+        io.emit("buttonPressed", strings);
     }
 });
 

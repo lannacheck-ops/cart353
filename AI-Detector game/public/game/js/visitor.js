@@ -9,6 +9,12 @@ export class Visitor {
         this.initialX = x;
         this.initialY = y;
 
+        //ID PT 1
+
+        this.innerIDContainer = scene.add.container(0, 0);
+        this.IDProfile = scene.add.container(130, 182);
+        this.birthday = scene.add.text(-195, -100, userData.DOB, { fontSize: '27px', fill: '#000000' });
+
         this.sprite = scene.add.container(x, y);
         this.imageContainer = scene.add.container(0, 0);
         if (userData.Gender == 'Female') {
@@ -31,6 +37,15 @@ export class Visitor {
                 this.nose,
                 this.mouth
             ])
+            this.IDProfile.add([
+                scene.add.image(0, 0, this.backHair.texture.key),
+                scene.add.image(0, 0, this.head.texture.key),
+                scene.add.image(0, 0, this.frontHair.texture.key),
+                scene.add.image(0, 0, this.eyes.texture.key),
+                scene.add.image(0, 0, this.brows.texture.key),
+                scene.add.image(0, 0, this.nose.texture.key),
+                scene.add.image(0, 0, this.mouth.texture.key)
+            ])
         }
         else {
             this.head = scene.add.image(0, 0, images.head[Math.floor(Math.random() * images.head.length)]);
@@ -51,7 +66,16 @@ export class Visitor {
                 this.nose,
                 this.mouth,
                 this.beard
-            ])
+            ]);
+            this.IDProfile.add([
+                scene.add.image(0, 0, this.hair.texture.key),
+                scene.add.image(0, 0, this.head.texture.key),
+                scene.add.image(0, 0, this.eyes.texture.key),
+                scene.add.image(0, 0, this.brows.texture.key),
+                scene.add.image(0, 0, this.nose.texture.key),
+                scene.add.image(0, 0, this.mouth.texture.key),
+                scene.add.image(0, 0, this.beard.texture.key)
+            ]);
         }
         this.imageContainer.each((child) => {
             if (child.setOrigin) {
@@ -64,12 +88,35 @@ export class Visitor {
                 Phaser.Textures.FilterMode.NEAREST
             );
         });
+        this.IDProfile.each((child) => {
+            if (child.setOrigin) {
+                child.setOrigin(0.5, 1);
+            }
+            scene.textures.get(child).setFilter(
+                Phaser.Textures.FilterMode.NEAREST
+            );
+        });
 
         this.sprite.add(this.imageContainer);
 
         this.sprite.setScale(4);
 
+        this.IDProfile.setScale(2.2);
+        this.innerIDContainer.add([
+            this.IDProfile,
 
+        ])
+        // ID
+        this.IDContainer = scene.add.container(scene.scale.width / 2, scene.scale.height);
+
+        this.IDImage = scene.add.image(0, 0, 'id_card').setScale(4);
+
+        this.IDContainer.add([
+            scene.add.image(0, 0, 'id_card_profile_frame').setScale(4),
+            this.IDProfile,
+            this.IDImage,
+            this.birthday
+        ]);
 
         this.isActive = false;
         this.ready = false;
@@ -78,7 +125,8 @@ export class Visitor {
         // STORE TWEEN REFERENCES
         this.bobbingTween = null;
         this.movementTween = null;
-        this.IDImage = scene.add.image(scene.scale.width / 2, scene.scale.height, 'id_card').setScale(4);;
+
+
         // Store this character's diagnoses
         this.userDiagnoses = {
 
@@ -190,7 +238,7 @@ export class Visitor {
     callID(IDActive) {
         if (IDActive) {
             this.scene.tweens.add({
-                targets: this.IDImage,
+                targets: this.IDContainer,
                 y: this.scene.scale.height / 3,
                 duration: 400,
                 ease: "Cubic.easeOut"
@@ -198,7 +246,7 @@ export class Visitor {
         }
         else {
             this.scene.tweens.add({
-                targets: this.IDImage,
+                targets: this.IDContainer,
                 y: this.scene.scale.height,
                 duration: 400,
                 ease: "Cubic.easeOut"

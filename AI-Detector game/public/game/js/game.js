@@ -49,6 +49,8 @@ function preload() {
      * ID CARD
      */
     this.load.image('id_card', './assets/characters/assets/Id_card.png');
+    this.load.image('id_card_profile_frame', './assets/characters/assets/Id_card_profile_frame.png');
+
     /**
      * BACK HAIR
      */
@@ -204,7 +206,6 @@ let visitorImageAssets = {
 let visitorIndex;
 let visitorLimit;
 let visitorText;
-let IDImage;
 /**
  * AI VISITOR VARIABLES
  */
@@ -559,8 +560,7 @@ function create() {
     });
     // VISITOR TEXT
     visitorText = this.add.text(this.scale.width / 1.5, this.scale.height / 3, 'Hello', { fontSize: '32px', fill: '#ffffff' });
-    // ID Image
-    // IDImage = this.add.image(this.scale.width / 2, this.scale.height, 'id_card').setScale(4);
+
     // MENU
     createDiagnosisMenu.call(this)
     // TABS

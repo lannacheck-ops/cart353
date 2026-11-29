@@ -46,6 +46,10 @@ function preload() {
     this.load.image('steven', './assets/characters/Steven_Rudboys.webp');
 
     /**
+     * ID CARD
+     */
+    this.load.image('id_card', './assets/characters/assets/Id_card.png');
+    /**
      * BACK HAIR
      */
     this.load.image('bob', './assets/characters/back_hair/bob.png');
@@ -200,6 +204,7 @@ let visitorImageAssets = {
 let visitorIndex;
 let visitorLimit;
 let visitorText;
+let IDImage;
 /**
  * AI VISITOR VARIABLES
  */
@@ -215,6 +220,12 @@ let visitorTargetPosX;
  */
 let enterKey;
 let diagnosisKey;
+
+/**
+ * ID
+ */
+let IDkey;
+let IDActive = false;
 /**
  * MENU VARIABLES
  */
@@ -530,7 +541,7 @@ function create() {
     diagnosisKey = this.input.keyboard.addKey(
         Phaser.Input.Keyboard.KeyCodes.D
     );
-
+    IDkey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.I);
 
     // CREATE THE FRONT SCENE
     this.add.image(this.scale.width / 2, this.scale.height / 2, 'reflection').setScale(0.8);
@@ -548,7 +559,8 @@ function create() {
     });
     // VISITOR TEXT
     visitorText = this.add.text(this.scale.width / 1.5, this.scale.height / 3, 'Hello', { fontSize: '32px', fill: '#ffffff' });
-
+    // ID Image
+    // IDImage = this.add.image(this.scale.width / 2, this.scale.height, 'id_card').setScale(4);
     // MENU
     createDiagnosisMenu.call(this)
     // TABS
@@ -1293,13 +1305,21 @@ function toggleDiagnosisMenu() {
     }
 
 }
-
+function toggleIDMenu() {
+    IDActive = !IDActive;
+    activeVisitor.callID(IDActive);
+}
 function update() {
     if (typeof activeVisitor !== 'undefined' && activeVisitor.ready) {
+        // DIAGNOSIS MENU
         if (Phaser.Input.Keyboard.JustDown(diagnosisKey)) {
 
             toggleDiagnosisMenu.call(this);
 
+        }
+        // ID MENU
+        if (Phaser.Input.Keyboard.JustDown(IDkey)) {
+            toggleIDMenu.call(this);
         }
     }
 

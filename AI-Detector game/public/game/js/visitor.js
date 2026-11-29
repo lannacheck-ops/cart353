@@ -78,7 +78,7 @@ export class Visitor {
         // STORE TWEEN REFERENCES
         this.bobbingTween = null;
         this.movementTween = null;
-
+        this.IDImage = scene.add.image(scene.scale.width / 2, scene.scale.height, 'id_card').setScale(4);;
         // Store this character's diagnoses
         this.userDiagnoses = {
 
@@ -187,4 +187,22 @@ export class Visitor {
         })
     }
 
+    callID(IDActive) {
+        if (IDActive) {
+            this.scene.tweens.add({
+                targets: this.IDImage,
+                y: this.scene.scale.height / 3,
+                duration: 400,
+                ease: "Cubic.easeOut"
+            })
+        }
+        else {
+            this.scene.tweens.add({
+                targets: this.IDImage,
+                y: this.scene.scale.height,
+                duration: 400,
+                ease: "Cubic.easeOut"
+            })
+        }
+    }
 }

@@ -159,6 +159,7 @@ function preload() {
     this.load.image("thermometer", "./assets/diagnosisIcons/tabs/thermometer.png");
     this.load.image("brain", "./assets/diagnosisIcons/tabs/brain.png");
     this.load.image("hands", "./assets/diagnosisIcons/tabs/hands.png");
+    this.load.image("tab_id_card", "./assets/diagnosisIcons/tabs/tab_id_card.png");
 
     // TEMPERATURE
     this.load.image("heatStroke", "./assets/diagnosisIcons/temperature/heat_stroke.png");
@@ -258,11 +259,6 @@ const diagnosisOptions = [
                         id: "noResponse",
                         label: "No Response",
                         image: "neutral"
-                    },
-                    {
-                        id: "sensoryLoss",
-                        label: "Sensory Loss",
-                        image: "sensoryLoss"
                     }
                 ]
             },
@@ -315,169 +311,81 @@ const diagnosisOptions = [
         ]
 
     },
-    // MEMORY
+    // ID
     {
-        id: "memory",
-        title: "Memory",
-        icon: "brain",
+        id: "idCard",
+        title: "ID Card",
+        icon: "tab_id_card",
         columns: [
             {
-                id: "easyMemory",
-                title: "< 5bpm Reactions",
+                id: "picture",
+                title: "ID Picture",
 
                 options: [
                     {
-                        id: "fullAccuracy",
-                        label: "100% Accuracy",
+                        id: "available",
+                        label: "Available Photo",
                         image: "fullAccuracy"
                     },
                     {
-                        id: "fullAccuracy2",
-                        label: "100% Accuracy",
+                        id: "unavailable",
+                        label: "Unavailable Photo",
                         image: "fullAccuracy"
                     },
                     {
-                        id: "fullAccuracy3",
-                        label: "100% Accuracy",
+                        id: "mismatched",
+                        label: "Mismatched Photo",
                         image: "fullAccuracy"
-                    },
-                    {
-                        id: "memoryLoss",
-                        label: "Memory Loss",
-                        image: "memoryLoss"
                     }
                 ]
             },
 
             {
-                id: "mediumMemory",
-                title: ">5bpm <10bpm Ractions",
+                id: "name",
+                title: "ID Name",
 
                 options: [
                     {
-                        id: "mediumAccuracy",
-                        label: "70% Accuracy",
+                        id: "normalName",
+                        label: "Normal Name",
                         image: "mediumAccuracy"
                     },
                     {
-                        id: "fullAccuracy2",
-                        label: "100% Accuracy",
+                        id: "lowercaseName",
+                        label: "Lowercase Name",
                         image: "fullAccuracy"
                     },
                     {
-                        id: "fullAccuracy3",
-                        label: "100% Accuracy",
+                        id: "noName",
+                        label: "No Name",
                         image: "fullAccuracy"
                     }
                 ]
             },
-
             {
-                id: "hardMemory",
-                title: ">10bpm Reactions",
+                id: "district",
+                title: "District",
 
                 options: [
                     {
-                        id: "lowAccuracy",
-                        label: "20% Accuracy",
-                        image: "lowAccuracy"
-                    },
-                    {
-                        id: "mediumAccuracy",
-                        label: "70% Accuracy",
+                        id: "districtI",
+                        label: "District I",
                         image: "mediumAccuracy"
                     },
                     {
-                        id: "genius",
-                        label: "100% Accuracy",
-                        image: "genius"
-                    }
-                ]
-            }
-        ]
-    },
-    // SHAKE
-    {
-        id: "shake",
-        title: "Shake",
-        icon: "hands",
-        columns: [
-            {
-                id: "hardShake",
-                title: "Hard Shake Reactions",
-
-                options: [
-                    {
-                        id: "vertigo",
-                        label: "Vertigo",
-                        image: "vertigo"
+                        id: "districtF",
+                        label: "District F",
+                        image: "fullAccuracy"
                     },
                     {
-                        id: "unsteady",
-                        label: "Unsteady",
-                        image: "unsteady"
-                    },
-                    {
-                        id: "neutral",
-                        label: "Neutral",
-                        image: "neutral"
-                    },
-                    {
-                        id: "nausea",
-                        label: "Nausea",
-                        image: "nausea"
-                    }
-                ]
-            },
-
-            {
-                id: "mediumShake",
-                title: "Medium Shake Reactions",
-
-                options: [
-                    {
-                        id: "unsteady",
-                        label: "Unsteady",
-                        image: "unsteady"
-                    },
-                    {
-                        id: "annoyed",
-                        label: "Annoyed",
-                        image: "annoyed"
-                    },
-                    {
-                        id: "neutral",
-                        label: "Neutral",
-                        image: "neutral"
-                    },
-                ]
-            },
-
-            {
-                id: "lightShake",
-                title: "Light Shake Reactions",
-
-                options: [
-                    {
-                        id: "annoyed",
-                        label: "Annoyed",
-                        image: "annoyed"
-                    },
-                    {
-                        id: "neutral",
-                        label: "Neutral",
-                        image: "neutral"
-                    },
-                    {
-                        id: "neutral",
-                        label: "Neutral",
-                        image: "neutral"
+                        id: "districtX",
+                        label: "District X",
+                        image: "fullAccuracy"
                     }
                 ]
             }
         ]
     }
-
 ];
 let diagnosisMenu;
 let menuOpen = false;
@@ -1047,12 +955,8 @@ function createDiagnosisTabs() {
             image: "thermometer"
         },
         {
-            id: "memory",
-            image: "brain"
-        },
-        {
-            id: "shake",
-            image: "hands"
+            id: "idCard",
+            image: "tab_id_card"
         }
     ];
 

@@ -18,19 +18,11 @@ export class Visitor {
                 lowTemperature: null,
                 normalTemperature: null
             },
-
-            memory: {
-                easyMemory: null,
-                mediumMemory: null,
-                hardMemory: null
-            },
-
-            shake: {
-                hardShake: null,
-                mediumShake: null,
-                lightShake: null
+            idCard: {
+                picture: null,
+                name: null,
+                district: null
             }
-
         };
 
         // Store character's actual traits
@@ -41,18 +33,11 @@ export class Visitor {
                 lowTemperature: null,
                 normalTemperature: null
             },
-            memory: {
-                easyMemory: null,
-                mediumMemory: null,
-                hardMemory: null
-            },
-
-            shake: {
-                hardShake: null,
-                mediumShake: null,
-                lightShake: null
+            idCard: {
+                picture: null,
+                name: null,
+                district: null
             }
-
         };
 
         this.data = {

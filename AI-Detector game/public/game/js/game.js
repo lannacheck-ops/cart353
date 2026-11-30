@@ -245,13 +245,13 @@ const diagnosisOptions = [
 
                 options: [
                     {
-                        id: "heatStroke",
-                        label: "Heat Stroke",
+                        id: "redBody",
+                        label: "Red Body",
                         image: "heatStroke"
                     },
                     {
-                        id: "franticBreathing",
-                        label: "Frantic Response",
+                        id: "redFace",
+                        label: "Red Face",
                         image: "verbalResponse"
                     },
                     {
@@ -273,13 +273,13 @@ const diagnosisOptions = [
 
                 options: [
                     {
-                        id: "freezing",
-                        label: "Freezing",
+                        id: "blueBody",
+                        label: "Blue Body",
                         image: "freezing"
                     },
                     {
-                        id: "lowBreathing",
-                        label: "Low Breathing",
+                        id: "blueFace",
+                        label: "Blue Face",
                         image: "verbalResponse"
                     },
                     {
@@ -296,17 +296,17 @@ const diagnosisOptions = [
 
                 options: [
                     {
-                        id: "noResponse",
-                        label: "No Response",
+                        id: "normalBreathing",
+                        label: "Normal Breathing",
                         image: "neutral"
                     },
                     {
-                        id: "normalBreathing",
-                        label: "Normal Breathing",
+                        id: "fastBreathing",
+                        label: "Fast Breathing",
                         image: "verbalResponse"
                     },
                     {
-                        id: "noResponse2",
+                        id: "noResponse",
                         label: "No Response",
                         image: "neutral"
                     }
@@ -1416,52 +1416,58 @@ function temperatureReaction() {
     // Apply the tint
     if (typeof activeVisitor !== 'undefined') {
         if (activeVisitor.ready) {
-            if (temperatureMode == 'hot') {
-                if (activeVisitor.traits.temperature.highTemperature == diagnosisOptions[0].columns[0].options[0].id) {
-                    activeVisitor.imageContainer.each((child) => {
-                        if (child.setTint) {
-                            child.setTint(colour);
-                        }
-                    });
+            if (amount > 0) {
+                if (temperatureMode == 'hot') {
+                    if (activeVisitor.traits.temperature.highTemperature == diagnosisOptions[0].columns[0].options[0].id) {
+                        activeVisitor.imageContainer.each((child) => {
+                            if (child.setTint) {
+                                child.setTint(colour);
+                            }
+                        });
+                    }
+                    else if (activeVisitor.traits.temperature.highTemperature == diagnosisOptions[0].columns[0].options[1].id) {
+                        activeVisitor.imageContainer.each((child) => {
+                            if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
+                                child.setTint(colour);
+                            }
+                        });
+                    }
+                    else {
+                        activeVisitor.imageContainer.each((child) => {
+                            if (child.setTint) {
+                                child.setTint(0xffffff);
+                            }
+                        });
+                    }
                 }
-                else if (activeVisitor.traits.temperature.highTemperature == diagnosisOptions[0].columns[0].options[1].id) {
-                    activeVisitor.imageContainer.each((child) => {
-                        if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
-                            child.setTint(colour);
-                        }
-                    });
-                }
-                else {
-                    activeVisitor.imageContainer.each((child) => {
-                        if (child.setTint) {
-                            child.setTint(0xffffff);
-                        }
-                    });
+                else if (temperatureMode == 'cold') {
+                    if (activeVisitor.traits.temperature.lowTemperature == diagnosisOptions[0].columns[1].options[0].id) {
+                        activeVisitor.imageContainer.each((child) => {
+                            if (child.setTint) {
+                                child.setTint(colour);
+                            }
+                        });
+                    }
+                    else if (activeVisitor.traits.temperature.lowTemperature == diagnosisOptions[0].columns[1].options[1].id) {
+                        activeVisitor.imageContainer.each((child) => {
+                            if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
+                                child.setTint(colour);
+                            }
+                        });
+                    }
+                    else {
+                        activeVisitor.imageContainer.each((child) => {
+                            if (child.setTint) {
+                                child.setTint(0xffffff);
+                            }
+                        });
+                    }
                 }
             }
-            else if (temperatureMode == 'cold') {
-                if (activeVisitor.traits.temperature.lowTemperature == diagnosisOptions[0].columns[1].options[0].id) {
-                    activeVisitor.imageContainer.each((child) => {
-                        if (child.setTint) {
-                            child.setTint(colour);
-                        }
-                    });
-                }
-                else if (activeVisitor.traits.temperature.lowTemperature == diagnosisOptions[0].columns[1].options[1].id) {
-                    activeVisitor.imageContainer.each((child) => {
-                        if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
-                            child.setTint(colour);
-                        }
-                    });
-                }
-                else {
-                    activeVisitor.imageContainer.each((child) => {
-                        if (child.setTint) {
-                            child.setTint(0xffffff);
-                        }
-                    });
-                }
+            else {
+                activeVisitor.breathing(diagnosisOptions[0].columns[2]);
             }
+
         }
         else {
             activeVisitor.imageContainer.each((child) => {

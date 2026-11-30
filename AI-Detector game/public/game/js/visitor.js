@@ -154,6 +154,7 @@ export class Visitor {
         // STORE TWEEN REFERENCES
         this.bobbingTween = null;
         this.movementTween = null;
+        this.breathingTween = null;
 
     }
     //
@@ -339,5 +340,40 @@ export class Visitor {
 
     }
 
+    breathing(diagnosisOptions) {
+        if (this.traits.temperature.normalTemperature == diagnosisOptions.options[0].id) {
+            if (this.breathingTween && this.breathing) {
+                return;
+            }
+
+            this.breathingTween = this.scene.tweens.add({
+                targets: this.body,
+                scaleX: 1.05,
+                scaleY: 1.05,
+                duration: 800,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut'
+            });
+        }
+        else if (this.traits.temperature.normalTemperature == diagnosisOptions.options[1].id) {
+            if (this.breathingTween && this.breathing) {
+                return;
+            }
+
+            this.breathingTween = this.scene.tweens.add({
+                targets: this.body,
+                scaleX: 1.05,
+                scaleY: 1.05,
+                duration: 300,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut'
+            });
+        }
+        else if (this.traits.temperature.normalTemperature == diagnosisOptions.options[2].id) {
+
+        }
+    }
 
 }

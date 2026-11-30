@@ -1328,7 +1328,7 @@ function toggleIDMenu() {
     activeVisitor.callID(IDActive);
 }
 function update() {
-    if (typeof activeVisitor !== 'undefined' && activeVisitor.ready) {
+    if (typeof activeVisitor !== 'undefined' && activeVisitor.ready && activeVisitor.isActive) {
         // DIAGNOSIS MENU
         if (Phaser.Input.Keyboard.JustDown(diagnosisKey)) {
 

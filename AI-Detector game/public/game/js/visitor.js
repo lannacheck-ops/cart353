@@ -254,8 +254,8 @@ export class Visitor {
         else {
             if (this.data.IDpic == 'available' || this.data.IDpic == 'mismatched') {
                 this.IDProfile.add([
-                    this.scene.add.image(0, 0, this.hair.texture.key),
                     this.scene.add.image(0, 0, this.head.texture.key),
+                    this.scene.add.image(0, 0, this.hair.texture.key),
                     this.scene.add.image(0, 0, this.eyes.texture.key),
                     this.scene.add.image(0, 0, this.brows.texture.key),
                     this.scene.add.image(0, 0, this.nose.texture.key),
@@ -278,30 +278,53 @@ export class Visitor {
         // console.log(this.profileRandomChild.texture.key)
         // If IDpic is mismatched
         if (this.data.IDpic == 'mismatched') {
-            if (this.images.back_hair.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.back_hair[Math.floor(Math.random() * this.images.back_hair.length)]);
+            if (this.gender == 'Female') {
+                if (this.images.back_hair.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.back_hair[Math.floor(Math.random() * this.images.back_hair.length)]);
+                }
+                else if (this.images.head.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.head[Math.floor(Math.random() * this.images.head.length)]);
+                }
+                else if (this.images.front_hair.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.front_hair[Math.floor(Math.random() * this.images.front_hair.length)]);
+                }
+                else if (this.images.eyes.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.eyes[Math.floor(Math.random() * this.images.eyes.length)]);
+                }
+                else if (this.images.brows.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.brows[Math.floor(Math.random() * this.images.brows.length)]);
+                }
+                else if (this.images.nose.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.nose[Math.floor(Math.random() * this.images.nose.length)]);
+                }
+                else if (this.images.mouth.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.mouth[Math.floor(Math.random() * this.images.mouth.length)]);
+                }
             }
-            else if (this.images.head.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.head[Math.floor(Math.random() * this.images.head.length)]);
+            else {
+                if (this.images.head.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.head[Math.floor(Math.random() * this.images.head.length)]);
+                }
+                else if (this.images.hair.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.hair[Math.floor(Math.random() * this.images.hair.length)]);
+                }
+                else if (this.images.eyes.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.eyes[Math.floor(Math.random() * this.images.eyes.length)]);
+                }
+                else if (this.images.brows.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.brows[Math.floor(Math.random() * this.images.brows.length)]);
+                }
+                else if (this.images.nose.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.nose[Math.floor(Math.random() * this.images.nose.length)]);
+                }
+                else if (this.images.mouth.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.mouth[Math.floor(Math.random() * this.images.mouth.length)]);
+                }
+                else if (this.images.beard.includes(this.profileRandomChild.texture.key)) {
+                    this.profileRandomChild.setTexture(this.images.beard[Math.floor(Math.random() * this.images.beard.length)]);
+                }
             }
-            else if (this.images.front_hair.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.front_hair[Math.floor(Math.random() * this.images.front_hair.length)]);
-            }
-            else if (this.images.eyes.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.eyes[Math.floor(Math.random() * this.images.eyes.length)]);
-            }
-            else if (this.images.nose.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.nose[Math.floor(Math.random() * this.images.nose.length)]);
-            }
-            else if (this.images.mouth.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.mouth[Math.floor(Math.random() * this.images.mouth.length)]);
-            }
-            else if (this.images.hair.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.hair[Math.floor(Math.random() * this.images.hair.length)]);
-            }
-            else if (this.images.beard.includes(this.profileRandomChild.texture.key)) {
-                this.profileRandomChild.setTexture(this.images.beard[Math.floor(Math.random() * this.images.beard.length)]);
-            }
+
         }
 
 

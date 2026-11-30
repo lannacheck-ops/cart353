@@ -250,8 +250,8 @@ const diagnosisOptions = [
                         image: "heatStroke"
                     },
                     {
-                        id: "verbalResponse",
-                        label: "Verbal Response",
+                        id: "franticBreathing",
+                        label: "Frantic Response",
                         image: "verbalResponse"
                     },
                     {
@@ -278,8 +278,8 @@ const diagnosisOptions = [
                         image: "freezing"
                     },
                     {
-                        id: "verbalResponse",
-                        label: "Verbal Response",
+                        id: "lowBreathing",
+                        label: "Low Breathing",
                         image: "verbalResponse"
                     },
                     {
@@ -301,8 +301,8 @@ const diagnosisOptions = [
                         image: "neutral"
                     },
                     {
-                        id: "verbalResponse",
-                        label: "Verbal Response",
+                        id: "normalBreathing",
+                        label: "Normal Breathing",
                         image: "verbalResponse"
                     },
                     {
@@ -617,54 +617,73 @@ function assignVisitorTraits() {
     // SET UP AI VISITOR TRAITS 
     for (let aiVisitor of aiVisitors) {
         let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
-        // while (randomFakeData.follow_unfollow_rate <= 249) {
-        //     randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
-        // }
+
         while (randomFakeData.has_profile_pic == 1) {
             randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
         }
-        aiVisitor.data.temperature = randomFakeData.follow_unfollow_rate;
-
-        if (aiVisitor.data.temperature > 300) {
+        aiVisitor.data.highTemperature = randomFakeData.follow_unfollow_rate;
+        aiVisitor.data.lowTemperature = randomFakeData.account_age_days;
+        aiVisitor.data.normalTemperature = randomFakeData.generic_comment_rate;
+        // HIGH TEMPERATURE TRAIT
+        if (aiVisitor.data.highTemperature > 300) {
             aiVisitor.data.IDpic = visitorIDpics[2];
-
-            Object.keys(aiVisitor.traits.temperature).forEach((key, index) => {
-                aiVisitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[2].id;
-            });
+            aiVisitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[2].id
         }
         else {
             aiVisitor.data.IDpic = visitorIDpics[1];
-            Object.keys(aiVisitor.traits.temperature).forEach((key, index) => {
-                aiVisitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[1].id;
-            });
+            aiVisitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[2].id
+        }
+        //  LOW TEMPERATURE TRAIT
+        if (aiVisitor.data.lowTemperature < 100) {
+            aiVisitor.traits.temperature.lowTemperature = diagnosisOptions[0].columns[1].options[2].id;
+        }
+        else {
+            aiVisitor.traits.temperature.lowTemperature = diagnosisOptions[0].columns[1].options[1].id;
+        }
+        // NORMAL TEMPERATURE TRAIT
+        if (aiVisitor.data.normalTemperature > 90) {
+            aiVisitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[2].id;
+        }
+        else {
+            aiVisitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[1].id;
         }
     }
     // SET UP HUMAN VISITOR TRAITS
     for (let visitor of visitors) {
         if (!visitor.isAi) {
             let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
-            // while (randomFakeData.follow_unfollow_rate > 260) {
-            //     randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
-            // }
+
             while (randomFakeData.has_profile_pic == 0) {
                 randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
             }
 
-            visitor.data.temperature = randomFakeData.follow_unfollow_rate;
-            // visitor.data.IDpic = randomFakeData.has_profile_pic;
+            visitor.data.highTemperature = randomFakeData.follow_unfollow_rate;
 
-            if (visitor.data.temperature > 260) {
+            // HIGH TEMPERATURE TRAIT
+            if (visitor.data.highTemperature > 260) {
                 visitor.data.IDpic = visitorIDpics[1];
-                Object.keys(visitor.traits.temperature).forEach((key, index) => {
-                    visitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[1].id;
-                });
+
+                visitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[1].id
             }
             else {
                 visitor.data.IDpic = visitorIDpics[0];
-                Object.keys(visitor.traits.temperature).forEach((key, index) => {
-                    visitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[0].id;
-                });
-            };
+
+                visitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[0].id
+            }
+            //  LOW TEMPERATURE TRAIT
+            if (visitor.data.lowTemperature < 500) {
+                visitor.traits.temperature.lowTemperature = diagnosisOptions[0].columns[1].options[1].id;
+            }
+            else {
+                visitor.traits.temperature.lowTemperature = diagnosisOptions[0].columns[1].options[0].id;
+            }
+            // NORMAL TEMPERATURE TRAIT
+            if (visitor.data.normalTemperature > 70) {
+                visitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[1].id;
+            }
+            else {
+                visitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[0].id;
+            }
         }
         // SET ID PROFILE IMAGES
         visitor.setID();
@@ -1397,19 +1416,51 @@ function temperatureReaction() {
     // Apply the tint
     if (typeof activeVisitor !== 'undefined') {
         if (activeVisitor.ready) {
-            if (activeVisitor.data.temperature < 300) {
-                activeVisitor.imageContainer.each((child) => {
-                    if (child.setTint) {
-                        child.setTint(colour);
-                    }
-                });
+            if (temperatureMode == 'hot') {
+                if (activeVisitor.traits.temperature.highTemperature == diagnosisOptions[0].columns[0].options[0].id) {
+                    activeVisitor.imageContainer.each((child) => {
+                        if (child.setTint) {
+                            child.setTint(colour);
+                        }
+                    });
+                }
+                else if (activeVisitor.traits.temperature.highTemperature == diagnosisOptions[0].columns[0].options[1].id) {
+                    activeVisitor.imageContainer.each((child) => {
+                        if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
+                            child.setTint(colour);
+                        }
+                    });
+                }
+                else {
+                    activeVisitor.imageContainer.each((child) => {
+                        if (child.setTint) {
+                            child.setTint(0xffffff);
+                        }
+                    });
+                }
             }
-            else {
-                activeVisitor.imageContainer.each((child) => {
-                    if (child.setTint) {
-                        child.setTint(0xffffff);
-                    }
-                });
+            else if (temperatureMode == 'cold') {
+                if (activeVisitor.traits.temperature.lowTemperature == diagnosisOptions[0].columns[1].options[0].id) {
+                    activeVisitor.imageContainer.each((child) => {
+                        if (child.setTint) {
+                            child.setTint(colour);
+                        }
+                    });
+                }
+                else if (activeVisitor.traits.temperature.lowTemperature == diagnosisOptions[0].columns[1].options[1].id) {
+                    activeVisitor.imageContainer.each((child) => {
+                        if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
+                            child.setTint(colour);
+                        }
+                    });
+                }
+                else {
+                    activeVisitor.imageContainer.each((child) => {
+                        if (child.setTint) {
+                            child.setTint(0xffffff);
+                        }
+                    });
+                }
             }
         }
         else {

@@ -56,10 +56,10 @@ export class Visitor {
         };
 
         this.data = {
-            temperature: null,
+            highTemperature: null,
+            lowTemperature: null,
+            normalTemperature: null,
             IDpic: null,
-            memory: null,
-            shake: null
         }
 
         //ID PT 1

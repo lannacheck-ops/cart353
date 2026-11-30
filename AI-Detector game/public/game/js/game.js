@@ -50,7 +50,7 @@ function preload() {
      */
     this.load.image('id_card', './assets/characters/assets/Id_card.png');
     this.load.image('id_card_profile_frame', './assets/characters/assets/Id_card_profile_frame.png');
-
+    this.load.image('id_nopfp', './assets/characters/assets/nopfp.png');
     /**
      * BACK HAIR
      */
@@ -205,6 +205,7 @@ let visitorImageAssets = {
 }
 let visitorIndex;
 let visitorLimit;
+let visitorIDpics = ['available', 'unavailable', 'mismatched']
 let visitorText;
 /**
  * AI VISITOR VARIABLES
@@ -613,19 +614,26 @@ function assignAIVisitors() {
 function assignVisitorTraits() {
     // console.log(diagnosisOptions[0].columns[1].options[2].id)
 
-    // SET UP AI VISITOR TRAITS
+    // SET UP AI VISITOR TRAITS 
     for (let aiVisitor of aiVisitors) {
         let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
-        while (randomFakeData.follow_unfollow_rate <= 249) {
+        // while (randomFakeData.follow_unfollow_rate <= 249) {
+        //     randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
+        // }
+        while (randomFakeData.has_profile_pic == 1) {
             randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
         }
         aiVisitor.data.temperature = randomFakeData.follow_unfollow_rate;
+
         if (aiVisitor.data.temperature > 300) {
+            aiVisitor.data.IDpic = visitorIDpics[2];
+
             Object.keys(aiVisitor.traits.temperature).forEach((key, index) => {
                 aiVisitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[2].id;
             });
         }
         else {
+            aiVisitor.data.IDpic = visitorIDpics[1];
             Object.keys(aiVisitor.traits.temperature).forEach((key, index) => {
                 aiVisitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[1].id;
             });
@@ -635,21 +643,31 @@ function assignVisitorTraits() {
     for (let visitor of visitors) {
         if (!visitor.isAi) {
             let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
-            while (randomFakeData.follow_unfollow_rate > 260) {
+            // while (randomFakeData.follow_unfollow_rate > 260) {
+            //     randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
+            // }
+            while (randomFakeData.has_profile_pic == 0) {
                 randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
             }
+
             visitor.data.temperature = randomFakeData.follow_unfollow_rate;
+            // visitor.data.IDpic = randomFakeData.has_profile_pic;
+
             if (visitor.data.temperature > 260) {
+                visitor.data.IDpic = visitorIDpics[1];
                 Object.keys(visitor.traits.temperature).forEach((key, index) => {
                     visitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[1].id;
                 });
             }
             else {
+                visitor.data.IDpic = visitorIDpics[0];
                 Object.keys(visitor.traits.temperature).forEach((key, index) => {
                     visitor.traits.temperature[key] = diagnosisOptions[0].columns[index].options[0].id;
                 });
             };
         }
+        // SET ID PROFILE IMAGES
+        visitor.setID();
     }
 }
 

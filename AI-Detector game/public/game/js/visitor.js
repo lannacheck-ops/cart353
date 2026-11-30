@@ -4,128 +4,11 @@ export class Visitor {
 
         this.scene = scene;
         this.name = userData.Name;
-        // this.gender = userData.Gender;
+        this.gender = userData.Gender;
+        this.images = images;
 
         this.initialX = x;
         this.initialY = y;
-
-        //ID PT 1
-
-        this.innerIDContainer = scene.add.container(0, 0);
-        this.IDProfile = scene.add.container(130, 182);
-        this.birthday = scene.add.text(-195, -100, userData.DOB, { fontSize: '27px', fill: '#000000' });
-
-        this.sprite = scene.add.container(x, y);
-        this.imageContainer = scene.add.container(0, 0);
-        if (userData.Gender == 'Female') {
-            this.backHair = scene.add.image(0, 0, images.back_hair[Math.floor(Math.random() * images.back_hair.length)]);
-            this.head = scene.add.image(0, 0, images.head[Math.floor(Math.random() * images.head.length)]);
-            this.body = scene.add.image(0, 0, images.body[Math.floor(Math.random() * images.body.length)]);
-            this.frontHair = scene.add.image(0, 0, images.front_hair[Math.floor(Math.random() * images.front_hair.length)]);
-            this.eyes = scene.add.image(0, 0, images.eyes[Math.floor(Math.random() * images.eyes.length)]);
-            this.brows = scene.add.image(0, 0, images.brows[Math.floor(Math.random() * images.brows.length)]);
-            this.nose = scene.add.image(0, 0, images.nose[Math.floor(Math.random() * images.nose.length)]);
-            this.mouth = scene.add.image(0, 0, images.mouth[Math.floor(Math.random() * images.mouth.length)]);
-            this.imageContainer.removeAll();
-            this.imageContainer.add([
-                this.backHair,
-                this.head,
-                this.body,
-                this.frontHair,
-                this.eyes,
-                this.brows,
-                this.nose,
-                this.mouth
-            ])
-            this.IDProfile.add([
-                scene.add.image(0, 0, this.backHair.texture.key),
-                scene.add.image(0, 0, this.head.texture.key),
-                scene.add.image(0, 0, this.frontHair.texture.key),
-                scene.add.image(0, 0, this.eyes.texture.key),
-                scene.add.image(0, 0, this.brows.texture.key),
-                scene.add.image(0, 0, this.nose.texture.key),
-                scene.add.image(0, 0, this.mouth.texture.key)
-            ])
-        }
-        else {
-            this.head = scene.add.image(0, 0, images.head[Math.floor(Math.random() * images.head.length)]);
-            this.body = scene.add.image(0, 0, images.body[Math.floor(Math.random() * images.body.length)]);
-            this.hair = scene.add.image(0, 0, images.hair[Math.floor(Math.random() * images.hair.length)]);
-            this.eyes = scene.add.image(0, 0, images.eyes[Math.floor(Math.random() * images.eyes.length)]);
-            this.brows = scene.add.image(0, 0, images.brows[Math.floor(Math.random() * images.brows.length)]);
-            this.nose = scene.add.image(0, 0, images.nose[Math.floor(Math.random() * images.nose.length)]);
-            this.mouth = scene.add.image(0, 0, images.mouth[Math.floor(Math.random() * images.mouth.length)]);
-            this.beard = scene.add.image(0, 0, images.beard[Math.floor(Math.random() * images.beard.length)]);
-            this.imageContainer.removeAll();
-            this.imageContainer.add([
-                this.head,
-                this.body,
-                this.hair,
-                this.eyes,
-                this.brows,
-                this.nose,
-                this.mouth,
-                this.beard
-            ]);
-            this.IDProfile.add([
-                scene.add.image(0, 0, this.hair.texture.key),
-                scene.add.image(0, 0, this.head.texture.key),
-                scene.add.image(0, 0, this.eyes.texture.key),
-                scene.add.image(0, 0, this.brows.texture.key),
-                scene.add.image(0, 0, this.nose.texture.key),
-                scene.add.image(0, 0, this.mouth.texture.key),
-                scene.add.image(0, 0, this.beard.texture.key)
-            ]);
-        }
-        this.imageContainer.each((child) => {
-            if (child.setOrigin) {
-                child.setOrigin(0.5, 1);
-            }
-            if (child.setTint) {
-                child.setTint(0xffffff);
-            }
-            scene.textures.get(child).setFilter(
-                Phaser.Textures.FilterMode.NEAREST
-            );
-        });
-        this.IDProfile.each((child) => {
-            if (child.setOrigin) {
-                child.setOrigin(0.5, 1);
-            }
-            scene.textures.get(child).setFilter(
-                Phaser.Textures.FilterMode.NEAREST
-            );
-        });
-
-        this.sprite.add(this.imageContainer);
-
-        this.sprite.setScale(4);
-
-        this.IDProfile.setScale(2.2);
-        this.innerIDContainer.add([
-            this.IDProfile,
-
-        ])
-        // ID
-        this.IDContainer = scene.add.container(scene.scale.width / 2, scene.scale.height);
-
-        this.IDImage = scene.add.image(0, 0, 'id_card').setScale(4);
-
-        this.IDContainer.add([
-            scene.add.image(0, 0, 'id_card_profile_frame').setScale(4),
-            this.IDProfile,
-            this.IDImage,
-            this.birthday
-        ]);
-
-        this.isActive = false;
-        this.ready = false;
-        this.AiDiagnosis = null;
-        this.isAi = false;
-        // STORE TWEEN REFERENCES
-        this.bobbingTween = null;
-        this.movementTween = null;
-
 
         // Store this character's diagnoses
         this.userDiagnoses = {
@@ -158,7 +41,6 @@ export class Visitor {
                 lowTemperature: null,
                 normalTemperature: null
             },
-
             memory: {
                 easyMemory: null,
                 mediumMemory: null,
@@ -175,9 +57,104 @@ export class Visitor {
 
         this.data = {
             temperature: null,
+            IDpic: null,
             memory: null,
             shake: null
         }
+
+        //ID PT 1
+        this.IDProfile = scene.add.container(130, 182);
+        this.birthday = scene.add.text(-195, -100, userData.DOB, { fontSize: '27px', fill: '#000000' });
+
+
+        // SPRITE CONTAINER
+        this.sprite = scene.add.container(x, y);
+        this.imageContainer = scene.add.container(0, 0);
+
+        // SET SPRITE RANDMOZIED CHARACTER IMAGES
+        if (userData.Gender == 'Female') {
+            this.backHair = scene.add.image(0, 0, images.back_hair[Math.floor(Math.random() * images.back_hair.length)]);
+            this.head = scene.add.image(0, 0, images.head[Math.floor(Math.random() * images.head.length)]);
+            this.body = scene.add.image(0, 0, images.body[Math.floor(Math.random() * images.body.length)]);
+            this.frontHair = scene.add.image(0, 0, images.front_hair[Math.floor(Math.random() * images.front_hair.length)]);
+            this.eyes = scene.add.image(0, 0, images.eyes[Math.floor(Math.random() * images.eyes.length)]);
+            this.brows = scene.add.image(0, 0, images.brows[Math.floor(Math.random() * images.brows.length)]);
+            this.nose = scene.add.image(0, 0, images.nose[Math.floor(Math.random() * images.nose.length)]);
+            this.mouth = scene.add.image(0, 0, images.mouth[Math.floor(Math.random() * images.mouth.length)]);
+            this.imageContainer.removeAll();
+            this.imageContainer.add([
+                this.backHair,
+                this.head,
+                this.body,
+                this.frontHair,
+                this.eyes,
+                this.brows,
+                this.nose,
+                this.mouth
+            ])
+
+        }
+        else {
+            this.head = scene.add.image(0, 0, images.head[Math.floor(Math.random() * images.head.length)]);
+            this.body = scene.add.image(0, 0, images.body[Math.floor(Math.random() * images.body.length)]);
+            this.hair = scene.add.image(0, 0, images.hair[Math.floor(Math.random() * images.hair.length)]);
+            this.eyes = scene.add.image(0, 0, images.eyes[Math.floor(Math.random() * images.eyes.length)]);
+            this.brows = scene.add.image(0, 0, images.brows[Math.floor(Math.random() * images.brows.length)]);
+            this.nose = scene.add.image(0, 0, images.nose[Math.floor(Math.random() * images.nose.length)]);
+            this.mouth = scene.add.image(0, 0, images.mouth[Math.floor(Math.random() * images.mouth.length)]);
+            this.beard = scene.add.image(0, 0, images.beard[Math.floor(Math.random() * images.beard.length)]);
+            this.imageContainer.removeAll();
+            this.imageContainer.add([
+                this.head,
+                this.body,
+                this.hair,
+                this.eyes,
+                this.brows,
+                this.nose,
+                this.mouth,
+                this.beard
+            ]);
+
+        }
+        this.imageContainer.each((child) => {
+            if (child.setOrigin) {
+                child.setOrigin(0.5, 1);
+            }
+            if (child.setTint) {
+                child.setTint(0xffffff);
+            }
+            scene.textures.get(child).setFilter(
+                Phaser.Textures.FilterMode.NEAREST
+            );
+        });
+
+
+        this.sprite.add(this.imageContainer);
+
+        this.sprite.setScale(4);
+
+        this.IDProfile.setScale(2.2);
+
+        // ID
+        this.IDContainer = scene.add.container(scene.scale.width / 2, scene.scale.height);
+
+        this.IDImage = scene.add.image(0, 0, 'id_card').setScale(4);
+
+        this.IDContainer.add([
+            scene.add.image(0, 0, 'id_card_profile_frame').setScale(4),
+            this.IDProfile,
+            this.IDImage,
+            this.birthday
+        ]);
+
+        this.isActive = false;
+        this.ready = false;
+        this.AiDiagnosis = null;
+        this.isAi = false;
+        // STORE TWEEN REFERENCES
+        this.bobbingTween = null;
+        this.movementTween = null;
+
     }
     //
     activate() {
@@ -253,4 +230,91 @@ export class Visitor {
             })
         }
     }
+
+    setID() {
+        if (this.gender == 'Female') {
+            // If the profile image is available
+            if (this.data.IDpic == 'available' || this.data.IDpic == 'mismatched') {
+                this.IDProfile.add([
+                    this.scene.add.image(0, 0, this.backHair.texture.key),
+                    this.scene.add.image(0, 0, this.head.texture.key),
+                    this.scene.add.image(0, 0, this.frontHair.texture.key),
+                    this.scene.add.image(0, 0, this.eyes.texture.key),
+                    this.scene.add.image(0, 0, this.brows.texture.key),
+                    this.scene.add.image(0, 0, this.nose.texture.key),
+                    this.scene.add.image(0, 0, this.mouth.texture.key)
+                ])
+            }
+            else if (this.data.IDpic == 'unavailable') {
+                this.IDProfile.removeAll();
+                this.IDProfile.add(this.scene.add.image(0, 0, 'id_nopfp'));
+            }
+
+        }
+        else {
+            if (this.data.IDpic == 'available' || this.data.IDpic == 'mismatched') {
+                this.IDProfile.add([
+                    this.scene.add.image(0, 0, this.hair.texture.key),
+                    this.scene.add.image(0, 0, this.head.texture.key),
+                    this.scene.add.image(0, 0, this.eyes.texture.key),
+                    this.scene.add.image(0, 0, this.brows.texture.key),
+                    this.scene.add.image(0, 0, this.nose.texture.key),
+                    this.scene.add.image(0, 0, this.mouth.texture.key),
+                    this.scene.add.image(0, 0, this.beard.texture.key)
+                ]);
+
+            }
+            else if (this.data.IDpic == 'unavailable') {
+                this.IDProfile.removeAll();
+                this.IDProfile.add(this.scene.add.image(0, 0, 'id_nopfp'));
+            }
+        }
+
+        // Pick a random child from theidprofile container
+        this.profileChildren = this.IDProfile.getAll();
+        this.profileRandomChild = this.profileChildren[
+            Math.floor(Math.random() * this.profileChildren.length)
+        ];
+        // console.log(this.profileRandomChild.texture.key)
+        // If IDpic is mismatched
+        if (this.data.IDpic == 'mismatched') {
+            if (this.images.back_hair.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.back_hair[Math.floor(Math.random() * this.images.back_hair.length)]);
+            }
+            else if (this.images.head.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.head[Math.floor(Math.random() * this.images.head.length)]);
+            }
+            else if (this.images.front_hair.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.front_hair[Math.floor(Math.random() * this.images.front_hair.length)]);
+            }
+            else if (this.images.eyes.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.eyes[Math.floor(Math.random() * this.images.eyes.length)]);
+            }
+            else if (this.images.nose.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.nose[Math.floor(Math.random() * this.images.nose.length)]);
+            }
+            else if (this.images.mouth.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.mouth[Math.floor(Math.random() * this.images.mouth.length)]);
+            }
+            else if (this.images.hair.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.hair[Math.floor(Math.random() * this.images.hair.length)]);
+            }
+            else if (this.images.beard.includes(this.profileRandomChild.texture.key)) {
+                this.profileRandomChild.setTexture(this.images.beard[Math.floor(Math.random() * this.images.beard.length)]);
+            }
+        }
+
+
+        this.IDProfile.each((child) => {
+            if (child.setOrigin) {
+                child.setOrigin(0.5, 1);
+            }
+            this.scene.textures.get(child).setFilter(
+                Phaser.Textures.FilterMode.NEAREST
+            );
+        });
+
+    }
+
+
 }

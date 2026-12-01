@@ -368,17 +368,17 @@ const diagnosisOptions = [
 
                 options: [
                     {
-                        id: "districtI",
+                        id: "DistrictI",
                         label: "District I",
                         image: "mediumAccuracy"
                     },
                     {
-                        id: "districtF",
+                        id: "DistrictF",
                         label: "District F",
                         image: "fullAccuracy"
                     },
                     {
-                        id: "districtX",
+                        id: "DistrictX",
                         label: "District X",
                         image: "fullAccuracy"
                     }
@@ -535,7 +535,7 @@ function assignVisitorTraits() {
         aiVisitor.data.normalTemperature = randomFakeData.generic_comment_rate;
         // ID CARD VARIABLES
         //ID NAME
-        aiVisitor.data.usernameRandom = randomFakeData.has_profile_pic;
+        // aiVisitor.data.usernameRandom = randomFakeData.has_profile_pic;
         aiVisitor.data.susLinks = randomFakeData.suspicious_links_in_bio;
         //ID DISTRICT
         aiVisitor.data.platform = randomFakeData.platform;
@@ -562,13 +562,30 @@ function assignVisitorTraits() {
         else {
             aiVisitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[1].id;
         }
-        // ID PICTURE
-        if (aiVisitor.data.usernameRandom == 1 && aiVisitor.data.susLinks) {
-            aiVisitor.traits.idCard.picture = diagnosisOptions[1].columns[0].options[2].id
+        // ID NAME
+        if (aiVisitor.data.susLinks == 1) {
+            aiVisitor.traits.idCard.name = diagnosisOptions[1].columns[1].options[2].id
+            aiVisitor.name = '--NO NAME--';
         }
+        else {
+            aiVisitor.traits.idCard.name = diagnosisOptions[1].columns[1].options[1].id
+            aiVisitor.name = fakeUsersData[Math.floor(Math.random() * fakeUsersData.length)].screen_name;
+        }
+        // ID DISTRICT
+        if (aiVisitor.data.platform == "Twitter") {
+            aiVisitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[2].id
+        }
+        else if (aiVisitor.data.platform == "Facebook") {
+            aiVisitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[1].id
+        }
+        else if (aiVisitor.data.platform == "Instagram") {
+            aiVisitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[0].id
+        }
+
     }
     // SET UP HUMAN VISITOR TRAITS
     for (let visitor of visitors) {
+        // SET UP HUMAN VISITOR TRAITS SPECIFICALLY
         if (!visitor.isAi) {
             let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
 
@@ -583,7 +600,7 @@ function assignVisitorTraits() {
             visitor.data.normalTemperature = randomFakeData.generic_comment_rate;
             // ID CARD VARIABLES
             //ID PIC
-            visitor.data.usernameRandom = randomFakeData.has_profile_pic;
+            // visitor.data.usernameRandom = randomFakeData.has_profile_pic;
             visitor.data.susLinks = randomFakeData.suspicious_links_in_bio;
             //ID DISTRICT
             visitor.data.platform = randomFakeData.platform;
@@ -612,9 +629,31 @@ function assignVisitorTraits() {
             else {
                 visitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[0].id;
             }
+            // ID NAME
+            if (visitor.data.susLinks == 0) {
+                visitor.traits.idCard.name = diagnosisOptions[1].columns[1].options[0].id
+
+            }
+            else {
+                visitor.traits.idCard.name = diagnosisOptions[1].columns[1].options[1].id
+                visitor.name = fakeUsersData[Math.floor(Math.random() * fakeUsersData.length)].screen_name
+            }
+            // ID DISTRICT
+            if (visitor.data.platform == "Twitter") {
+                visitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[2].id
+            }
+            else if (visitor.data.platform == "Facebook") {
+                visitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[1].id
+            }
+            else if (visitor.data.platform == "Instagram") {
+                visitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[0].id
+            }
         }
-        // SET ID PROFILE IMAGES
-        visitor.setID();
+
+        // SET ID PROFILE IMAGES FOR ALL VISITORS(BOTH AI AND HUMAN)
+        visitor.setIDPicture();
+        // SET ID TEXT INFO FOR ALL VISITORS
+        visitor.setIDInfo();
     }
 }
 

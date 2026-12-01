@@ -51,9 +51,12 @@ export class Visitor {
         }
 
         //ID PT 1
-        this.IDProfile = scene.add.container(130, 182);
-        this.birthday = scene.add.text(-195, -100, userData.DOB, { fontSize: '27px', fill: '#000000' });
+        this.IDProfile = scene.add.container(141, 200);
+        // Text Info Container
+        this.IDinfo = scene.add.container(-205, -105);
 
+        this.birthday = scene.add.text(0, 186, userData.DOB, { fontSize: '27px', fill: '#000000' });
+        this.IDinfo.add(this.birthday);
 
         // SPRITE CONTAINER
         this.sprite = scene.add.container(x, y);
@@ -121,18 +124,18 @@ export class Visitor {
 
         this.sprite.setScale(4);
 
-        this.IDProfile.setScale(2.2);
+        this.IDProfile.setScale(2.5);
 
         // ID
         this.IDContainer = scene.add.container(scene.scale.width / 2, scene.scale.height);
 
-        this.IDImage = scene.add.image(0, 0, 'id_card').setScale(4);
+        this.IDImage = scene.add.image(0, 0, 'id_card').setScale(4.3);
 
         this.IDContainer.add([
-            scene.add.image(0, 0, 'id_card_profile_frame').setScale(4),
+            scene.add.image(0, 0, 'id_card_profile_frame').setScale(4.3),
             this.IDProfile,
             this.IDImage,
-            this.birthday
+            this.IDinfo
         ]);
 
         this.isActive = false;
@@ -220,7 +223,7 @@ export class Visitor {
         }
     }
 
-    setID() {
+    setIDPicture() {
         if (this.gender == 'Female') {
             // If the profile image is available
             if (this.traits.idCard.picture == 'available' || this.traits.idCard.picture == 'mismatched') {
@@ -327,7 +330,12 @@ export class Visitor {
         });
 
     }
-
+    setIDInfo() {
+        this.IDinfo.add([
+            this.scene.add.text(-5, 0, this.name, { fontSize: '27px', fill: '#000000' }),
+            this.scene.add.text(0, 93, this.traits.idCard.district, { fontSize: '27px', fill: '#000000' })
+        ])
+    }
     breathing(diagnosisOptions) {
         if (this.traits.temperature.normalTemperature == diagnosisOptions.options[0].id) {
             if (this.breathingTween && this.breathing) {

@@ -529,17 +529,24 @@ function assignVisitorTraits() {
         while (randomFakeData.has_profile_pic == 1) {
             randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
         }
+        // TEMPERATURE DATA VARIABLES
         aiVisitor.data.highTemperature = randomFakeData.follow_unfollow_rate;
         aiVisitor.data.lowTemperature = randomFakeData.account_age_days;
         aiVisitor.data.normalTemperature = randomFakeData.generic_comment_rate;
+        // ID CARD VARIABLES
+        //ID NAME
+        aiVisitor.data.usernameRandom = randomFakeData.has_profile_pic;
+        aiVisitor.data.susLinks = randomFakeData.suspicious_links_in_bio;
+        //ID DISTRICT
+        aiVisitor.data.platform = randomFakeData.platform;
         // HIGH TEMPERATURE TRAIT
         if (aiVisitor.data.highTemperature > 300) {
-            aiVisitor.data.IDpic = visitorIDpics[2];
+            aiVisitor.traits.idCard.picture = diagnosisOptions[1].columns[0].options[2].id;
             aiVisitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[2].id
         }
         else {
-            aiVisitor.data.IDpic = visitorIDpics[1];
-            aiVisitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[2].id
+            aiVisitor.traits.idCard.picture = diagnosisOptions[1].columns[0].options[1].id;
+            aiVisitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[1].id
         }
         //  LOW TEMPERATURE TRAIT
         if (aiVisitor.data.lowTemperature < 100) {
@@ -555,6 +562,10 @@ function assignVisitorTraits() {
         else {
             aiVisitor.traits.temperature.normalTemperature = diagnosisOptions[0].columns[2].options[1].id;
         }
+        // ID PICTURE
+        if (aiVisitor.data.usernameRandom == 1 && aiVisitor.data.susLinks) {
+            aiVisitor.traits.idCard.picture = diagnosisOptions[1].columns[0].options[2].id
+        }
     }
     // SET UP HUMAN VISITOR TRAITS
     for (let visitor of visitors) {
@@ -565,16 +576,25 @@ function assignVisitorTraits() {
                 randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
             }
 
-            visitor.data.highTemperature = randomFakeData.follow_unfollow_rate;
 
-            // HIGH TEMPERATURE TRAIT
+            // TEMPERATURE DATA VARIABLES
+            visitor.data.highTemperature = randomFakeData.follow_unfollow_rate;
+            visitor.data.lowTemperature = randomFakeData.account_age_days;
+            visitor.data.normalTemperature = randomFakeData.generic_comment_rate;
+            // ID CARD VARIABLES
+            //ID PIC
+            visitor.data.usernameRandom = randomFakeData.has_profile_pic;
+            visitor.data.susLinks = randomFakeData.suspicious_links_in_bio;
+            //ID DISTRICT
+            visitor.data.platform = randomFakeData.platform;
+            // HIGH TEMPERATURE TRAIT & ID PIC DATA
             if (visitor.data.highTemperature > 260) {
-                visitor.data.IDpic = visitorIDpics[1];
+                visitor.traits.idCard.picture = diagnosisOptions[1].columns[0].options[1].id;
 
                 visitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[1].id
             }
             else {
-                visitor.data.IDpic = visitorIDpics[0];
+                visitor.traits.idCard.picture = diagnosisOptions[1].columns[0].options[0].id;
 
                 visitor.traits.temperature.highTemperature = diagnosisOptions[0].columns[0].options[0].id
             }

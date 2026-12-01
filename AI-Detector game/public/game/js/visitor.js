@@ -44,7 +44,10 @@ export class Visitor {
             highTemperature: null,
             lowTemperature: null,
             normalTemperature: null,
-            IDpic: null,
+            usernameRandom: null,
+            susLinks: null,
+            platform: null
+
         }
 
         //ID PT 1
@@ -220,7 +223,7 @@ export class Visitor {
     setID() {
         if (this.gender == 'Female') {
             // If the profile image is available
-            if (this.data.IDpic == 'available' || this.data.IDpic == 'mismatched') {
+            if (this.traits.idCard.picture == 'available' || this.traits.idCard.picture == 'mismatched') {
                 this.IDProfile.add([
                     this.scene.add.image(0, 0, this.backHair.texture.key),
                     this.scene.add.image(0, 0, this.head.texture.key),
@@ -231,14 +234,14 @@ export class Visitor {
                     this.scene.add.image(0, 0, this.mouth.texture.key)
                 ])
             }
-            else if (this.data.IDpic == 'unavailable') {
+            else if (this.traits.idCard.picture == 'unavailable') {
                 this.IDProfile.removeAll();
                 this.IDProfile.add(this.scene.add.image(0, 0, 'id_nopfp'));
             }
 
         }
         else {
-            if (this.data.IDpic == 'available' || this.data.IDpic == 'mismatched') {
+            if (this.traits.idCard.picture == 'available' || this.traits.idCard.picture == 'mismatched') {
                 this.IDProfile.add([
                     this.scene.add.image(0, 0, this.head.texture.key),
                     this.scene.add.image(0, 0, this.hair.texture.key),
@@ -250,7 +253,7 @@ export class Visitor {
                 ]);
 
             }
-            else if (this.data.IDpic == 'unavailable') {
+            else if (this.traits.idCard.picture == 'unavailable') {
                 this.IDProfile.removeAll();
                 this.IDProfile.add(this.scene.add.image(0, 0, 'id_nopfp'));
             }
@@ -263,7 +266,7 @@ export class Visitor {
         ];
         // console.log(this.profileRandomChild.texture.key)
         // If IDpic is mismatched
-        if (this.data.IDpic == 'mismatched') {
+        if (this.traits.idCard.picture == 'mismatched') {
             if (this.gender == 'Female') {
                 if (this.images.back_hair.includes(this.profileRandomChild.texture.key)) {
                     this.profileRandomChild.setTexture(this.images.back_hair[Math.floor(Math.random() * this.images.back_hair.length)]);

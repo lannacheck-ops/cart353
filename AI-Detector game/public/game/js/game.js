@@ -34,23 +34,14 @@ const game = new Phaser.Game(config);
 
 function preload() {
     /**
-     * VISITORS
-     */
-    this.load.image('chester', './assets/characters/Chester.png');
-    this.load.image('asian', './assets/characters/Asian.webp');
-    this.load.image('cocky', './assets/characters/CockyGuy.webp');
-    this.load.image('namu', './assets/characters/Namu.webp');
-    this.load.image('old', './assets/characters/OldMan.png');
-    this.load.image('redhead', './assets/characters/RedHead.png');
-    this.load.image('mous', './assets/characters/RedHeadMoustache.png');
-    this.load.image('steven', './assets/characters/Steven_Rudboys.webp');
-
-    /**
      * ID CARD
      */
     this.load.image('id_card', './assets/characters/assets/Id_card.png');
     this.load.image('id_card_profile_frame', './assets/characters/assets/Id_card_profile_frame.png');
     this.load.image('id_nopfp', './assets/characters/assets/nopfp.png');
+    /**
+     * VISITORS
+     */
     /**
      * BACK HAIR
      */
@@ -142,6 +133,13 @@ function preload() {
     this.load.image('bg', './assets/scene/Nightmare_office_bg.png');
     this.load.image('window', './assets/scene/Nightmare_office_window.png');
     this.load.image('reflection', './assets/scene/Nightmare_office_reflection.png');
+    this.load.image('hotButtonPressed', './assets/scene/hot_button_pressed.png');
+    this.load.image('hotButtonUnpressed', './assets/scene/hot_button_unpressed.png');
+    this.load.image('coldButtonPressed', './assets/scene/cold_button_pressed.png');
+    this.load.image('coldButtonUnpressed', './assets/scene/cold_button_unpressed.png');
+
+    this.load.image('roomOpen', './assets/scene/room_open.png');
+    this.load.image('roomBusy', './assets/scene/room_busy.png');
 
     /**
      * DATA
@@ -155,26 +153,39 @@ function preload() {
     /**
      * MENU ICONS
      */
+    // DIAGNOSIS
+    this.load.image("aiLikely", "./assets/diagnosisIcons/diagnosis/ai_likely.png");
+    this.load.image("ai", "./assets/diagnosisIcons/diagnosis/ai.png");
+    this.load.image("human", "./assets/diagnosisIcons/diagnosis/human.png");
+
     // TABS
     this.load.image("thermometer", "./assets/diagnosisIcons/tabs/thermometer.png");
-    this.load.image("brain", "./assets/diagnosisIcons/tabs/brain.png");
-    this.load.image("hands", "./assets/diagnosisIcons/tabs/hands.png");
     this.load.image("tab_id_card", "./assets/diagnosisIcons/tabs/tab_id_card.png");
 
     // TEMPERATURE
-    this.load.image("heatStroke", "./assets/diagnosisIcons/temperature/heat_stroke.png");
-    this.load.image("freezing", "./assets/diagnosisIcons/temperature/freezing.png");
+    this.load.image("redBody", "./assets/diagnosisIcons/temperature/red_body.png");
+    this.load.image("redFace", "./assets/diagnosisIcons/temperature/red_face.png");
+    this.load.image("blueBody", "./assets/diagnosisIcons/temperature/blue_body.png");
+    this.load.image("blueFace", "./assets/diagnosisIcons/temperature/blue_face.png");
     this.load.image("neutral", "./assets/diagnosisIcons/temperature/neutral.png");
-    this.load.image("verbalResponse", "./assets/diagnosisIcons/temperature/verbal.png");
-    this.load.image("sensoryLoss", "./assets/diagnosisIcons/temperature/sensory_loss.png");
+    this.load.image("normalBreathing", "./assets/diagnosisIcons/temperature/normal_breathing.png");
+    this.load.image("fastBreathing", "./assets/diagnosisIcons/temperature/fast_breathing.png");
 
-    // MEMORY
-    this.load.image("fullAccuracy", "./assets/diagnosisIcons/memory/fullAccuracy.png");
-    this.load.image("memoryLoss", "./assets/diagnosisIcons/memory/memoryLoss.png");
-    this.load.image("mediumAccuracy", "./assets/diagnosisIcons/memory/mediumAccuracy.png");
-    this.load.image("lowAccuracy", "./assets/diagnosisIcons/memory/lowAccuracy.png");
-    this.load.image("genius", "./assets/diagnosisIcons/memory/genius.png");
-    this.load.image("sensoryLoss", "./assets/diagnosisIcons/memory/sensory_loss.png");
+
+    // ID
+    //PICTURES
+    this.load.image("available", "./assets/diagnosisIcons/ID/available.png");
+    this.load.image("unavailable", "./assets/diagnosisIcons/ID/unavailable.png");
+    this.load.image("mismatched", "./assets/diagnosisIcons/ID/mismatched.png");
+    // NAME
+    this.load.image("normalName", "./assets/diagnosisIcons/ID/normal_name.png");
+    this.load.image("lowercaseName", "./assets/diagnosisIcons/ID/lowercase_name.png");
+    this.load.image("noName", "./assets/diagnosisIcons/ID/no_name.png");
+    // DISTRICT
+    this.load.image("DistrictI", "./assets/diagnosisIcons/ID/districtI.png");
+    this.load.image("DistrictF", "./assets/diagnosisIcons/ID/districtF.png");
+    this.load.image("DistrictT", "./assets/diagnosisIcons/ID/districtT.png");
+
 }
 /**
  * VISITORS VARIABLES
@@ -248,12 +259,12 @@ const diagnosisOptions = [
                     {
                         id: "redBody",
                         label: "Red Body",
-                        image: "heatStroke"
+                        image: "redBody"
                     },
                     {
                         id: "redFace",
                         label: "Red Face",
-                        image: "verbalResponse"
+                        image: "redFace"
                     },
                     {
                         id: "noResponse",
@@ -271,12 +282,12 @@ const diagnosisOptions = [
                     {
                         id: "blueBody",
                         label: "Blue Body",
-                        image: "freezing"
+                        image: "blueBody"
                     },
                     {
                         id: "blueFace",
                         label: "Blue Face",
-                        image: "verbalResponse"
+                        image: "blueFace"
                     },
                     {
                         id: "noResponse",
@@ -288,18 +299,18 @@ const diagnosisOptions = [
 
             {
                 id: "normalTemperature",
-                title: "Normal Temperature Reactions",
+                title: "Breathing Reactions",
 
                 options: [
                     {
                         id: "normalBreathing",
                         label: "Normal Breathing",
-                        image: "neutral"
+                        image: "normalBreathing"
                     },
                     {
                         id: "fastBreathing",
                         label: "Fast Breathing",
-                        image: "verbalResponse"
+                        image: "fastBreathing"
                     },
                     {
                         id: "noResponse",
@@ -325,17 +336,17 @@ const diagnosisOptions = [
                     {
                         id: "available",
                         label: "Available Photo",
-                        image: "fullAccuracy"
+                        image: "available"
                     },
                     {
                         id: "unavailable",
                         label: "Unavailable Photo",
-                        image: "fullAccuracy"
+                        image: "unavailable"
                     },
                     {
                         id: "mismatched",
                         label: "Mismatched Photo",
-                        image: "fullAccuracy"
+                        image: "mismatched"
                     }
                 ]
             },
@@ -348,39 +359,39 @@ const diagnosisOptions = [
                     {
                         id: "normalName",
                         label: "Normal Name",
-                        image: "mediumAccuracy"
+                        image: "normalName"
                     },
                     {
                         id: "lowercaseName",
                         label: "Lowercase Name",
-                        image: "fullAccuracy"
+                        image: "lowercaseName"
                     },
                     {
                         id: "noName",
                         label: "No Name",
-                        image: "fullAccuracy"
+                        image: "noName"
                     }
                 ]
             },
             {
                 id: "district",
-                title: "District",
+                title: "ID District",
 
                 options: [
                     {
                         id: "DistrictI",
                         label: "District I",
-                        image: "mediumAccuracy"
+                        image: "DistrictI"
                     },
                     {
                         id: "DistrictF",
                         label: "District F",
-                        image: "fullAccuracy"
+                        image: "DistrictF"
                     },
                     {
-                        id: "DistrictX",
-                        label: "District X",
-                        image: "fullAccuracy"
+                        id: "DistrictT",
+                        label: "District T",
+                        image: "DistrictT"
                     }
                 ]
             }
@@ -400,14 +411,19 @@ let isTransitioning = false;
 // console.log(diagnosisOptions[0]['temperature'])
 
 function create() {
+    this.textures.each((texture) => {
+        texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    });
     // KEYBOARD KEYS
     enterKey = this.input.keyboard.addKey(
         Phaser.Input.Keyboard.KeyCodes.ENTER
     );
 
     // CREATE BACK SCENE
-    this.add.image(this.scale.width / 2, this.scale.height / 2, 'window').setScale(0.8);
-
+    this.add.image(this.scale.width / 2, this.scale.height / 2, 'window').setScale(8);
+    this.textures.get('window').setFilter(
+        Phaser.Textures.FilterMode.NEAREST
+    );
     // CONVERT FAKE SOCIAL MEDIA DATASET TO JSON
     fakeSocialMediaUserData = convertCSVToJSON.call(this, "fakeSocialMediaUserData")
 
@@ -461,9 +477,11 @@ function create() {
     IDkey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.I);
 
     // CREATE THE FRONT SCENE
-    this.add.image(this.scale.width / 2, this.scale.height / 2, 'reflection').setScale(0.8);
-    this.add.image(this.scale.width / 2, this.scale.height / 2, 'bg').setScale(0.8);
-
+    // this.add.image(this.scale.width / 2, this.scale.height / 2, 'reflection').setScale(8);
+    this.add.image(this.scale.width / 2, this.scale.height / 2, 'bg').setScale(8);
+    let hotButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'hotButtonPressed').setScale(8);
+    let coldButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'coldButtonUnpressed').setScale(8);
+    let roomStatus = this.add.image(this.scale.width / 2, this.scale.height / 2, 'roomOpen').setScale(8);
 
 
     // LISTEN FOR ARDUINO SENSOR VALUES
@@ -859,6 +877,9 @@ function decideVisitorType(AiDiagnosis) {
     if (menuOpen) {
         toggleDiagnosisMenu.call(this);
     }
+    if (IDActive) {
+        toggleIDMenu.call(this);
+    }
 
     // Save the character's classification
     activeVisitor.AiDiagnosis = AiDiagnosis;
@@ -994,9 +1015,12 @@ function createDiagnosisMenu() {
     // Create a separate container for diagnosis options.
     // This allows us to replace the options when switching tabs
     // without destroying the background or category icons.
-    diagnosisGrid = this.add.container(0, 0);
+    diagnosisGrid = this.add.container(50, 0);
 
     diagnosisMenu.add(diagnosisGrid);
+
+    //Display diagnosisIcons
+    createDiagnosisIcons.call(this);
 
 
     // Create the three category tabs
@@ -1008,6 +1032,8 @@ function createDiagnosisMenu() {
 
     // Display the Temperature diagnosis options initially
     createDiagnosisColumns.call(this);
+
+
 
 }
 /**
@@ -1036,7 +1062,7 @@ function createDiagnosisTabs() {
             tab.image
         );
 
-        icon.setDisplaySize(80, 80);
+        icon.setDisplaySize(120, 80);
 
         icon.setInteractive({
             useHandCursor: true
@@ -1047,6 +1073,44 @@ function createDiagnosisTabs() {
             switchDiagnosisMenu.call(this, tab.id);
 
         });
+
+        diagnosisMenu.add(icon);
+
+    });
+
+}
+
+/**
+ * CREATE DIAGNOSIS MENU TABS
+ */
+function createDiagnosisIcons() {
+
+    const diagnosisIcons = [
+        {
+            id: "human",
+            image: "human"
+        },
+        {
+            id: "aiLikely",
+            image: "aiLikely"
+        },
+        {
+            id: "ai",
+            image: "ai"
+        }
+    ];
+
+    diagnosisIcons.forEach((diagnosis, index) => {
+
+        let y = 400 + index * 220;
+
+        let icon = this.add.image(
+            50,
+            y,
+            diagnosis.image
+        );
+
+        icon.setDisplaySize(90, 90);
 
         diagnosisMenu.add(icon);
 

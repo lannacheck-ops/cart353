@@ -414,6 +414,13 @@ function create() {
     // CONVERT FAKE ACCOUNT DETECTION DATASET TO JSON
     fakeUsersData = convertCSVToJSON.call(this, "fakeUserData");
 
+    //Remove all the null screen_names from the fakeusersdataset
+    for (let fakeUser of fakeUsersData) {
+        if (fakeUser.screen_name == null) {
+            fakeUsersData.splice(fakeUsersData.indexOf(fakeUser), 1);
+        }
+    }
+
     // CONVERT REAL ACCOUNT DETECTION DATASET TO JSON
     realUsersData = convertCSVToJSON.call(this, "realUserData");
 
@@ -1393,6 +1400,10 @@ function temperatureReaction() {
                             if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
                                 child.setTint(colour);
                             }
+                            // SET ALL THE OTHER BODY PARTS TO THEIR REGULAR COLOR
+                            else {
+                                child.setTint(0xffffff);
+                            }
                         });
                     }
                     else {
@@ -1415,6 +1426,10 @@ function temperatureReaction() {
                         activeVisitor.imageContainer.each((child) => {
                             if (activeVisitor.images.head.includes(child.texture.key) && child.setTint) {
                                 child.setTint(colour);
+                            }
+                            // SET ALL THE OTHER BODY PARTS TO THEIR REGULAR COLOR
+                            else {
+                                child.setTint(0xffffff);
                             }
                         });
                     }

@@ -1,15 +1,19 @@
 import { Visitor } from './visitor.js'
 import Papa from "https://cdn.jsdelivr.net/npm/papaparse@5.5.3/+esm";
 
+// DATA 
 let fakeUsersData = [];
 let realUsersData = [];
 let fakeSocialMediaUserData = []
 let socialMediaUsersData = []
 
+// SENSOR/ARDUINO VALUES
 const socket = io();
-
 let sensorValue = 0;
 let temperatureMode = 'hot';
+
+// GAMEPLAYS
+let numOfGameplays = 0;
 
 const config = {
     type: Phaser.AUTO,
@@ -192,7 +196,6 @@ function preload() {
  */
 let visitors = [];
 let activeVisitor;
-let visitorImages = ['chester', 'asian', 'cocky', 'namu', 'old', 'redhead', 'mous', 'steven'];
 let visitorImageAssets = {
     Female: {
         eyes: ['closed', 'default', 'downturned', 'nerd', 'round', 'slanted', 'tired'],
@@ -216,8 +219,7 @@ let visitorImageAssets = {
     }
 }
 let visitorIndex;
-let visitorLimit;
-let visitorIDpics = ['available', 'unavailable', 'mismatched']
+let visitorLimit = 0;
 let visitorText;
 /**
  * AI VISITOR VARIABLES
@@ -402,13 +404,17 @@ let diagnosisMenu;
 let menuOpen = false;
 let currentCategory = "temperature";
 let diagnosisGrid;
+// INSPECTION REPORT MENU
+let inspectionAccuracy = 0;
+let inspectionReport;
+let nextShiftButton;
 
 
 let decideButton;
 let decisionMenu;
 let decideMenuOpen = false;
 let isTransitioning = false;
-// console.log(diagnosisOptions[0]['temperature'])
+
 
 function create() {
     this.textures.each((texture) => {
@@ -419,11 +425,7 @@ function create() {
         Phaser.Input.Keyboard.KeyCodes.ENTER
     );
 
-    // CREATE BACK SCENE
-    this.add.image(this.scale.width / 2, this.scale.height / 2, 'window').setScale(8);
-    this.textures.get('window').setFilter(
-        Phaser.Textures.FilterMode.NEAREST
-    );
+
     // CONVERT FAKE SOCIAL MEDIA DATASET TO JSON
     fakeSocialMediaUserData = convertCSVToJSON.call(this, "fakeSocialMediaUserData")
 
@@ -443,33 +445,31 @@ function create() {
     // CONVERT SOCIAL MEDIA ACCOUNTS DATASET TO JSON
     socialMediaUsersData = convertCSVToJSON.call(this, "socialMediaUsersData");
 
-    console.log(fakeUsersData);
-    console.log(realUsersData);
-    console.log(fakeSocialMediaUserData);
-    console.log(socialMediaUsersData);
 
+    // CREATE BACK SCENE
+    let backScene = this.add.image(this.scale.width / 2, this.scale.height / 2, 'window').setScale(8);
+    backScene.setDepth(0);
     // VISITORS
-    // SET VISITOR LIMIT FOR THE DAY
-    visitorLimit = 5;
+    // // SET VISITOR LIMIT FOR THE DAY
+    // visitorLimit = 5;
+
     visitorTargetPosX = this.scale.width / 2;
     // NUMBER OF AI VISITORS
-    numOfAIVisitorsLimit = visitorLimit - 2;
-    numOfAIVisitors = Math.floor(Math.random() * numOfAIVisitorsLimit) + 1;
+    resetVisitorsOfTheDay.call(this);
+
 
     console.log(numOfAIVisitors)
 
-    // CREATE VISITORS FOR THE DAY AND ADD THEM TO AN ARRAY
-    createVisitors.call(this);
+    // // CREATE VISITORS FOR THE DAY AND ADD THEM TO AN ARRAY
+    // createVisitors.call(this);
 
-    // SET WHICH VISITORS ARE AI
-    assignAIVisitors();
+    // // SET WHICH VISITORS ARE AI
+    // assignAIVisitors();
 
-    // SET VISITOR TRAITS
-    assignVisitorTraits();
+    // // SET VISITOR TRAITS
+    // assignVisitorTraits();
 
     console.log(visitors);
-    // WHAT VISITOR NUMBER ARE WE AT
-    visitorIndex = 0;
 
     diagnosisKey = this.input.keyboard.addKey(
         Phaser.Input.Keyboard.KeyCodes.D
@@ -478,7 +478,9 @@ function create() {
 
     // CREATE THE FRONT SCENE
     // this.add.image(this.scale.width / 2, this.scale.height / 2, 'reflection').setScale(8);
-    this.add.image(this.scale.width / 2, this.scale.height / 2, 'bg').setScale(8);
+    let frontScene = this.add.image(this.scale.width / 2, this.scale.height / 2, 'bg').setScale(8);
+    frontScene.setDepth(2);
+
     let hotButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'hotButtonPressed').setScale(8);
     let coldButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'coldButtonUnpressed').setScale(8);
     let roomStatus = this.add.image(this.scale.width / 2, this.scale.height / 2, 'roomOpen').setScale(8);
@@ -505,10 +507,28 @@ function create() {
     createDecisionMenu.call(this);
 
 }
+//RESET AI VISITORS FOR THE DAY
+function resetVisitorsOfTheDay() {
+    if (numOfGameplays % 3 == 0) {
+        visitorLimit += 1;
+    }
+
+    numOfAIVisitorsLimit = visitorLimit - 2;
+    // RANDOMIZES NUMBER OF AI VISITORS SO ITS NOT EXACTLY PROPORTIONAL TO THE AMT OF VISITORS
+    numOfAIVisitors = Math.floor(Math.random() * numOfAIVisitorsLimit) + 1;
+    visitors.forEach((visitor) => {
+        visitor.destroy();
+    });
+    // CREATE VISITORS FOR THE DAY AND ADD THEM TO AN ARRAY
+    createVisitors.call(this);
+}
+
 // CREATE THE NUMBER OF VISITORS FOR THE DAY AND ADD THEM TO AN ARRAY
 function createVisitors() {
+    visitors = [];
+    // WHAT VISITOR NUMBER ARE WE AT
+    visitorIndex = 0;
     let previousSocialMediaData = []
-    let previousImage = [];
     for (let i = 0; i < visitorLimit; i++) {
         let randomUserData = socialMediaUsersData[Math.floor(Math.random() * socialMediaUsersData.length)];
 
@@ -524,6 +544,14 @@ function createVisitors() {
 
         previousSocialMediaData.push(randomUserData);
     }
+
+    // SET WHICH VISITORS ARE AI
+    assignAIVisitors();
+
+    // SET VISITOR TRAITS
+    assignVisitorTraits();
+
+    console.log(visitors);
 }
 
 
@@ -545,8 +573,6 @@ function assignAIVisitors() {
 
 // ASSIGN VISITOR TRAITS 
 function assignVisitorTraits() {
-    // console.log(diagnosisOptions[0].columns[1].options[2].id)
-
     // SET UP AI VISITOR TRAITS 
     for (let aiVisitor of aiVisitors) {
         let randomFakeData = fakeSocialMediaUserData[Math.floor(Math.random() * fakeSocialMediaUserData.length)];
@@ -947,6 +973,110 @@ function moveVisitor(targetX) {
     });
 
 }
+function endOfDayReport() {
+    let numOfAccurateDiagnosis = 0;
+    for (let visitor of visitors) {
+        if (visitor.AiDiagnosis == visitor.isAi) {
+            numOfAccurateDiagnosis += 1;
+        }
+    }
+    inspectionAccuracy = Math.round(numOfAccurateDiagnosis / visitors.length * 100);
+
+    createEndOfDayReport.call(this)
+}
+
+function createEndOfDayReport() {
+    inspectionReport = this.add.container(this.scale.width / 2, this.scale.height);
+    let background = this.add.rectangle(
+        0, 0,
+        600, 950,
+        0x24202b
+    );
+    background.setOrigin(0.5, 0.5);
+    inspectionReport.add(background);
+    let title = this.add.text(
+        0, -background.height / 2 + 10,
+        "INSPECTION REPORT",
+        {
+            fontSize: "48px",
+            color: "#ffffff",
+            fontStyle: "bold"
+        }
+    );
+    title.setOrigin(0.5, 0).setAlign('center');
+    inspectionReport.add(title);
+
+    inspectionReport.add(
+        this.add.text(0, 0,
+            `INSPECTION ACCURACY: ${inspectionAccuracy} %`,
+            {
+                fontSize: "50px",
+                color: "#8cdcea",
+                fontStyle: "bold",
+                wordWrap: {
+                    width: background.width - 50
+                }
+            }).setOrigin(0.5, 0).setAlign('center')
+    );
+
+    nextShiftButton = this.add.container(0, background.height / 2.5);
+
+    let button = this.add.rectangle(
+        0,
+        0,
+        220,
+        65,
+        0xffffff
+    );
+
+    button.setOrigin(0.5, 0.5);
+
+    button.setInteractive({
+        useHandCursor: true
+    });
+
+    let text = this.add.text(
+        0,
+        0,
+        "NEXT SHIFT",
+        {
+            fontSize: "28px",
+            color: "#000000",
+            fontStyle: "bold"
+        }
+    ).setOrigin(0.5).setAlign('center');
+
+    button.on("pointerdown", () => {
+        this.tweens.add({
+            targets: inspectionReport,
+            y: this.scale.height + background.height / 2,
+            duration: 400,
+            ease: "Cubic.easeOut"
+        });
+        resetVisitorsOfTheDay.call(this);
+    });
+
+    nextShiftButton.add([
+        button,
+        text
+    ]);
+
+
+    inspectionReport.add(nextShiftButton);
+
+    // Keep the menu above the rest of the game
+    inspectionReport.setDepth(1000);
+
+    //Animate the menu into the scene
+    this.tweens.add({
+        targets: inspectionReport,
+        y: this.scale.height / 2,
+        duration: 400,
+        ease: "Cubic.easeOut"
+    });
+
+}
+
 function changeactiveVisitor() {
 
     // Deactivate the previous character
@@ -959,6 +1089,7 @@ function changeactiveVisitor() {
     // Set visitor index to null once the max visitor is reached
     if (visitorIndex >= visitors.length) {
         visitorIndex = null;
+        endOfDayReport.call(this);
     }
 
     // // Set the new active player
@@ -1010,7 +1141,7 @@ function createDiagnosisMenu() {
     );
 
     diagnosisMenu.add(title);
-
+    diagnosisMenu.setDepth(900);
 
     // Create a separate container for diagnosis options.
     // This allows us to replace the options when switching tabs
@@ -1429,7 +1560,7 @@ function update() {
 function temperatureReaction() {
     // Normalize the potentiometer value to a range of 0–1
     let amount = sensorValue / 1023;
-    // console.log(amount);
+
 
     // Blend from white (255, 255, 255) to red (255, 0, 0)
     let red = 255;

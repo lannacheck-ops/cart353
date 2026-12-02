@@ -124,6 +124,8 @@ export class Visitor {
 
         this.sprite.setScale(4);
 
+        // this.sprite.setDepth(1);
+
         this.IDProfile.setScale(2.5);
 
         // ID
@@ -137,7 +139,7 @@ export class Visitor {
             this.IDImage,
             this.IDinfo
         ]);
-
+        // this.IDContainer.setDepth(2);
         this.isActive = false;
         this.ready = false;
         this.AiDiagnosis = null;
@@ -147,6 +149,10 @@ export class Visitor {
         this.movementTween = null;
         this.breathingTween = null;
 
+    }
+    destroy() {
+        this.sprite.destroy();
+        this.IDContainer.destroy();
     }
     //
     activate() {

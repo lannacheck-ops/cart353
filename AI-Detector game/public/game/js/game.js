@@ -14,6 +14,7 @@ let temperatureMode = 'hot';
 
 // GAMEPLAYS
 let numOfGameplays = 0;
+let increment = 0;
 
 const config = {
     type: Phaser.AUTO,
@@ -415,7 +416,10 @@ let decisionMenu;
 let decideMenuOpen = false;
 let isTransitioning = false;
 
-
+//SCENE 
+let hotButton;
+let coldButton;
+let roomStatus;
 function create() {
     this.textures.each((texture) => {
         texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
@@ -481,9 +485,9 @@ function create() {
     let frontScene = this.add.image(this.scale.width / 2, this.scale.height / 2, 'bg').setScale(8);
     frontScene.setDepth(2);
 
-    let hotButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'hotButtonPressed').setScale(8);
-    let coldButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'coldButtonUnpressed').setScale(8);
-    let roomStatus = this.add.image(this.scale.width / 2, this.scale.height / 2, 'roomOpen').setScale(8);
+    hotButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'hotButtonPressed').setScale(8).setDepth(2);
+    coldButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'coldButtonUnpressed').setScale(8).setDepth(2);
+    roomStatus = this.add.image(this.scale.width / 2, this.scale.height / 2, 'roomOpen').setScale(8).setDepth(2);
 
 
     // LISTEN FOR ARDUINO SENSOR VALUES
@@ -494,8 +498,8 @@ function create() {
     socket.on("buttonPressed", (value) => {
         temperatureMode = value;
     });
-    // VISITOR TEXT
-    visitorText = this.add.text(this.scale.width / 1.5, this.scale.height / 3, 'Hello', { fontSize: '32px', fill: '#ffffff' });
+    // // VISITOR TEXT
+    // visitorText = this.add.text(this.scale.width / 1.5, this.scale.height / 3, 'Hello', { fontSize: '32px', fill: '#ffffff' });
 
     // MENU
     createDiagnosisMenu.call(this)
@@ -510,7 +514,8 @@ function create() {
 //RESET AI VISITORS FOR THE DAY
 function resetVisitorsOfTheDay() {
     if (numOfGameplays % 3 == 0) {
-        visitorLimit += 3;
+        increment += 1;
+        visitorLimit += increment;
     }
 
     numOfAIVisitorsLimit = visitorLimit - 2;
@@ -1083,7 +1088,7 @@ function changeactiveVisitor() {
 
     // Deactivate the previous character
     activeVisitor.deactivate();
-
+    roomStatus.setTexture('roomOpen');
     // Move to the next player in the array
     visitorIndex++;
     console.log(visitorIndex);
@@ -1544,6 +1549,7 @@ function update() {
     if (Phaser.Input.Keyboard.JustDown(enterKey)) {
         for (let visitor of visitors) {
             if (visitors.indexOf(visitor) == visitorIndex && !visitor.isActive) {
+                roomStatus.setTexture('roomBusy');
                 visitor.activate();
                 activeVisitor = visitor;
 
@@ -1583,10 +1589,14 @@ function temperatureReaction() {
     let blue = Math.round(255 * (1 - amount));
 
     if (temperatureMode == 'hot') {
+        hotButton.setTexture('hotButtonPressed');
+        coldButton.setTexture('coldButtonUnpressed')
         red = 255;
         blue = Math.round(255 * (1 - amount));
     }
     else if (temperatureMode == 'cold') {
+        coldButton.setTexture('coldButtonPressed')
+        hotButton.setTexture('hotButtonUnpressed');
         blue = 255;
         red = Math.round(255 * (1 - amount));
     }

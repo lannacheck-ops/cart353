@@ -39,6 +39,17 @@ const game = new Phaser.Game(config);
 
 function preload() {
     /**
+     * SOUNDS
+     */
+    this.load.audio('ai_diagnosis_sound', './assets/sounds/ai_diagnosis_sound.wav');
+    this.load.audio('button_press', './assets/sounds/button_press.mp3');
+    this.load.audio('footsteps', './assets/sounds/footsteps.wav');
+    this.load.audio('game_music', './assets/sounds/game_music.wav');
+    this.load.audio('human_diagnosis_sound', './assets/sounds/human_diagnosis_sound.mp3');
+    this.load.audio('inspection_report_sound', './assets/sounds/inspection_report_sound.wav');
+
+
+    /**
      * ID CARD
      */
     this.load.image('id_card', './assets/characters/assets/Id_card.png');
@@ -420,7 +431,23 @@ let isTransitioning = false;
 let hotButton;
 let coldButton;
 let roomStatus;
+
+//SOUNDS
+let buttonPressSound;
+let gameMusic;
+let diagnosisSound;
 function create() {
+    gameMusic = this.sound.add('game_music', {
+        volume: 0.5,
+        loop: true,
+        rate: 1
+    });
+    buttonPressSound = this.sound.add('button_press', {
+        volume: 1,
+        loop: false,
+        rate: 1
+    });
+    gameMusic.play();
     this.textures.each((texture) => {
         texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
     });
@@ -496,6 +523,7 @@ function create() {
     });
     // LISTEN FOR ARDUINO SENSOR VALUES
     socket.on("buttonPressed", (value) => {
+        buttonPressSound.play();
         temperatureMode = value;
     });
     // // VISITOR TEXT
@@ -513,7 +541,7 @@ function create() {
 }
 //RESET AI VISITORS FOR THE DAY
 function resetVisitorsOfTheDay() {
-    if (numOfGameplays % 3 == 0) {
+    if (numOfGameplays % 2 == 0) {
         increment += 1;
         visitorLimit += increment;
     }
@@ -1535,12 +1563,13 @@ function update() {
     if (typeof activeVisitor !== 'undefined' && activeVisitor.ready && activeVisitor.isActive) {
         // DIAGNOSIS MENU
         if (Phaser.Input.Keyboard.JustDown(diagnosisKey)) {
-
+            buttonPressSound.play();
             toggleDiagnosisMenu.call(this);
 
         }
         // ID MENU
         if (Phaser.Input.Keyboard.JustDown(IDkey)) {
+            buttonPressSound.play();
             toggleIDMenu.call(this);
         }
     }
@@ -1549,6 +1578,7 @@ function update() {
     if (Phaser.Input.Keyboard.JustDown(enterKey)) {
         for (let visitor of visitors) {
             if (visitors.indexOf(visitor) == visitorIndex && !visitor.isActive) {
+                buttonPressSound.play();
                 roomStatus.setTexture('roomBusy');
                 visitor.activate();
                 activeVisitor = visitor;

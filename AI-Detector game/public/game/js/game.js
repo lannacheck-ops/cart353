@@ -302,7 +302,7 @@ const diagnosisOptions = [
 
             {
                 id: "normalTemperature",
-                title: "Breathing Reactions",
+                title: "Normal Temperature Reactions",
 
                 options: [
                     {

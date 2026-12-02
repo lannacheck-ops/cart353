@@ -510,7 +510,7 @@ function create() {
 //RESET AI VISITORS FOR THE DAY
 function resetVisitorsOfTheDay() {
     if (numOfGameplays % 3 == 0) {
-        visitorLimit += 1;
+        visitorLimit += 3;
     }
 
     numOfAIVisitorsLimit = visitorLimit - 2;
@@ -1053,6 +1053,8 @@ function createEndOfDayReport() {
             duration: 400,
             ease: "Cubic.easeOut"
         });
+        // ADD TO NUMBER OF GAMEPLAYS
+        numOfGameplays += 1;
         resetVisitorsOfTheDay.call(this);
     });
 
@@ -1131,7 +1133,7 @@ function createDiagnosisMenu() {
 
     // Create the menu title
     let title = this.add.text(
-        30, 30,
+        30, 60,
         "DIAGNOSIS MENU",
         {
             fontSize: "48px",
@@ -1164,8 +1166,6 @@ function createDiagnosisMenu() {
     // Display the Temperature diagnosis options initially
     createDiagnosisColumns.call(this);
 
-
-
 }
 /**
  * CREATE DIAGNOSIS MENU TABS
@@ -1185,11 +1185,11 @@ function createDiagnosisTabs() {
 
     tabIcons.forEach((tab, index) => {
 
-        let x = 140 + index * 275;
+        let x = 300 + index * 300;
 
         let icon = this.add.image(
             x,
-            130,
+            170,
             tab.image
         );
 
@@ -1218,32 +1218,44 @@ function createDiagnosisIcons() {
 
     const diagnosisIcons = [
         {
-            id: "human",
+            id: "Human",
             image: "human"
         },
         {
-            id: "aiLikely",
+            id: "AI Likely",
             image: "aiLikely"
         },
         {
-            id: "ai",
+            id: "AI",
             image: "ai"
         }
     ];
 
     diagnosisIcons.forEach((diagnosis, index) => {
+        let x = 70;
+        let y = 400 + index * 200;
 
-        let y = 400 + index * 220;
+        let iconLabel = this.add.text(
+            x, y - 21,
+            diagnosis.id,
+            {
+                fontSize: "18px",
+                color: "#ffffff",
+                fontStyle: "bold"
+            }
+        )
+
+        iconLabel.setOrigin(0.5, 0);
 
         let icon = this.add.image(
-            50,
+            x,
             y,
             diagnosis.image
         );
-
         icon.setDisplaySize(90, 90);
+        icon.setOrigin(0.5, 0);
 
-        diagnosisMenu.add(icon);
+        diagnosisMenu.add([icon, iconLabel]);
 
     });
 
@@ -1276,33 +1288,35 @@ function createDiagnosisColumns() {
     // Loop through the columns belonging to this category
     category.columns.forEach((column, columnIndex) => {
 
-        const columnWidth = 250;
-        const startX = 30;
+        const columnWidth = 225;
+        const startX = 70;
         const startY = 250;
 
         // Calculate horizontal position
-        const columnX = startX + columnIndex * 270;
+        const columnX = startX + columnIndex * 260;
 
         // Create column heading
         let heading = this.add.text(
-            columnX,
-            startY,
+            columnX + (21 * 5.5),
+            startY + 30,
             column.title,
             {
-                fontSize: "18px",
+                fontSize: "21px",
                 color: "#ffffff",
                 wordWrap: {
                     width: columnWidth
                 }
             }
-        ).setOrigin(0, 0);
-
+        ).setOrigin(0.5, 0).setAlign('center');
+        if (column.title == 'Breathing Reactions') {
+            heading.setAlign('justify')
+        }
         diagnosisGrid.add(heading);
 
         // Loop through the diagnosis options in this column
         column.options.forEach((option, optionIndex) => {
 
-            const optionY = startY + 80 + optionIndex * 190;
+            const optionY = startY + 80 + optionIndex * 200;
 
             createDiagnosisOption.call(
                 this,
@@ -1327,37 +1341,38 @@ function createDiagnosisOption(column, option, x, y) {
     let optionContainer = this.add.container(x, y);
 
     // Diagnosis image
-    let image = this.add.image(110, 70, option.image);
+    let image = this.add.image(110, 40, option.image);
 
-    image.setDisplaySize(130, 130);
+    image.setDisplaySize(145, 145);
+    image.setOrigin(0.5, 0)
 
     // Diagnosis label background
     let labelBackground = this.add.rectangle(
         110,
-        150,
+        180,
         180,
         35,
         0x000000
-    );
+    ).setOrigin(0.5, 0);
 
     // Diagnosis label
     let label = this.add.text(
         110,
-        150,
+        180 + 18 / 2,
         option.label,
         {
             fontSize: "18px",
             color: "#ffffff"
         }
-    ).setOrigin(0.5);
+    ).setOrigin(0.5, 0);
 
     // Selection border
     let border = this.add.rectangle(
         110,
-        70,
+        40,
         140,
         140
-    );
+    ).setOrigin(0.5, 0);
 
     border.setStrokeStyle(4, 0xffff00);
     border.setVisible(false);

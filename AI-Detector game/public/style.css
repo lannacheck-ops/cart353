@@ -1,5 +1,13 @@
 body {
     margin: 0;
+    background-image: url('./AI_Detector_Scene_StartScreen.png');
+    background-position: center;
+    /* Center the image */
+    background-repeat: no-repeat;
+    /* Do not repeat the image */
+    background-size: cover;
+    image-rendering: pixelated;
+    /* Resize the background image to cover the entire container */
     min-height: 100vh;
 
     display: flex;
@@ -7,7 +15,7 @@ body {
     align-items: center;
 
     font-family: Arial, sans-serif;
-    background-color: #f1f1f1;
+    /* background-color: #f1f1f1; */
     color: #222;
 }
 
@@ -15,29 +23,22 @@ body {
     text-align: center;
 }
 
-#visual {
-    width: 180px;
-    height: 180px;
-
-    margin: 30px auto;
-
-    background-color: #a8a8a8;
-    border-radius: 20px;
-
-    transition:
-        background-color 0.3s,
-        transform 0.3s;
+a {
+    transition: background-color 0.4s ease-out, color 0.4s ease-out, font-size 0.4s ease-out;
+    font-family: "Pixelify Sans", sans-serif;
+    font-style: normal;
+    font-size: 5vw;
+    text-decoration: none;
+    color: white;
+    background-color: #222;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px;
 }
 
-#visual.active {
-    background-color: #65c98b;
-    transform: rotate(10deg) scale(1.1);
-}
-
-#status {
-    font-size: 18px;
-}
-
-#counter {
-    font-size: 16px;
+a:hover {
+    color: black;
+    background-color: rgb(71, 77, 76);
+    font-size: 5.5vw;
+    box-shadow: 0px 0px 5px 10px;
 }

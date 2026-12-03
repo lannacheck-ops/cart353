@@ -810,10 +810,7 @@ function assignVisitorTraits() {
                 visitor.name = fakeUsersData[Math.floor(Math.random() * fakeUsersData.length)].screen_name
             }
             // ID DISTRICT
-            if (visitor.data.platform == "Twitter") {
-                visitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[2].id
-            }
-            else if (visitor.data.platform == "Facebook") {
+            if (visitor.data.platform == "Twitter" || visitor.data.platform == "Facebook") {
                 visitor.traits.idCard.district = diagnosisOptions[1].columns[2].options[1].id
             }
             else if (visitor.data.platform == "Instagram") {

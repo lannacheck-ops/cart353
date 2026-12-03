@@ -34,8 +34,9 @@ const config = {
         update: update
     }
 };
-
-const game = new Phaser.Game(config);
+document.fonts.load('24px "Pixelify Sans"').then(() => {
+    const game = new Phaser.Game(config);
+});
 
 function preload() {
     /**
@@ -504,6 +505,12 @@ function create() {
     // CONVERT SOCIAL MEDIA ACCOUNTS DATASET TO JSON
     socialMediaUsersData = convertCSVToJSON.call(this, "socialMediaUsersData");
 
+    for (let users of socialMediaUsersData) {
+        if (users.Name == null || users.Name == '') {
+            socialMediaUsersData.splice(socialMediaUsersData.indexOf(users), 1);
+        }
+    }
+    console.log(socialMediaUsersData);
 
     // CREATE BACK SCENE
     let backScene = this.add.image(this.scale.width / 2, this.scale.height / 2, 'window').setScale(8);
@@ -564,6 +571,12 @@ function create() {
     createDecideButton.call(this);
     // DECISION MENU
     createDecisionMenu.call(this);
+
+    this.children.list.forEach(child => {
+        if (child instanceof Phaser.GameObjects.Text) {
+            child.setFontFamily('"Pixelify Sans"');
+        }
+    });
 
 }
 //RESET AI VISITORS FOR THE DAY
@@ -804,7 +817,8 @@ function createDecideButton() {
         {
             fontSize: "28px",
             color: "#000000",
-            fontStyle: "bold"
+            fontStyle: "bold",
+            fontFamily: '"Pixelify Sans"'
         }
     ).setOrigin(0.5);
 
@@ -847,7 +861,8 @@ function createDecisionMenu() {
         {
             fontSize: "18px",
             color: "#ffffff",
-            fontStyle: "bold"
+            fontStyle: "bold",
+            fontFamily: '"Pixelify Sans"'
         }
     );
 
@@ -870,7 +885,8 @@ function createDecisionMenu() {
         "HUMAN",
         {
             fontSize: "20px",
-            color: "#000000"
+            color: "#000000",
+            fontFamily: '"Pixelify Sans"'
         }
     ).setOrigin(0.5);
 
@@ -893,7 +909,8 @@ function createDecisionMenu() {
         "AI",
         {
             fontSize: "20px",
-            color: "#000000"
+            color: "#000000",
+            fontFamily: '"Pixelify Sans"'
         }
     ).setOrigin(0.5);
 
@@ -1063,7 +1080,8 @@ function createEndOfDayReport() {
         {
             fontSize: "48px",
             color: "#ffffff",
-            fontStyle: "bold"
+            fontStyle: "bold",
+            fontFamily: '"Pixelify Sans"'
         }
     );
     title.setOrigin(0.5, 0).setAlign('center');
@@ -1078,7 +1096,8 @@ function createEndOfDayReport() {
                 fontStyle: "bold",
                 wordWrap: {
                     width: background.width - 50
-                }
+                },
+                fontFamily: '"Pixelify Sans"'
             }).setOrigin(0.5, 0).setAlign('center')
     );
 
@@ -1105,7 +1124,8 @@ function createEndOfDayReport() {
         {
             fontSize: "28px",
             color: "#000000",
-            fontStyle: "bold"
+            fontStyle: "bold",
+            fontFamily: '"Pixelify Sans"'
         }
     ).setOrigin(0.5).setAlign('center');
 
@@ -1202,7 +1222,8 @@ function createDiagnosisMenu() {
         {
             fontSize: "48px",
             color: "#ffffff",
-            fontStyle: "bold"
+            fontStyle: "bold",
+            fontFamily: '"Pixelify Sans"'
         }
     );
 
@@ -1305,7 +1326,8 @@ function createDiagnosisIcons() {
             {
                 fontSize: "18px",
                 color: "#ffffff",
-                fontStyle: "bold"
+                fontStyle: "bold",
+                fontFamily: '"Pixelify Sans"'
             }
         )
 
@@ -1369,7 +1391,8 @@ function createDiagnosisColumns() {
                 color: "#ffffff",
                 wordWrap: {
                     width: columnWidth
-                }
+                },
+                fontFamily: '"Pixelify Sans"'
             }
         ).setOrigin(0.5, 0).setAlign('center');
         if (column.title == 'Breathing Reactions') {
@@ -1426,7 +1449,8 @@ function createDiagnosisOption(column, option, x, y) {
         option.label,
         {
             fontSize: "18px",
-            color: "#ffffff"
+            color: "#ffffff",
+            fontFamily: '"Pixelify Sans"'
         }
     ).setOrigin(0.5, 0);
 
@@ -1591,6 +1615,7 @@ function toggleIDMenu() {
     activeVisitor.callID(IDActive);
 }
 function update() {
+
     if (typeof activeVisitor !== 'undefined' && activeVisitor.ready && activeVisitor.isActive) {
         // DIAGNOSIS MENU
         if (Phaser.Input.Keyboard.JustDown(diagnosisKey)) {

@@ -55,7 +55,7 @@ export class Visitor {
         // Text Info Container
         this.IDinfo = scene.add.container(-205, -105);
 
-        this.birthday = scene.add.text(0, 186, userData.DOB, { fontSize: '27px', fill: '#000000' });
+        this.birthday = scene.add.text(0, 186, userData.DOB, { fontSize: '27px', fill: '#000000', fontFamily: '"Pixelify Sans"' });
         this.IDinfo.add(this.birthday);
 
         // SPRITE CONTAINER
@@ -352,8 +352,8 @@ export class Visitor {
             this.name = this.name.slice(0, 11);
         }
         this.IDinfo.add([
-            this.scene.add.text(0, 0, this.name, { fontSize: '27px', fill: '#000000' }),
-            this.scene.add.text(0, 93, this.traits.idCard.district, { fontSize: '27px', fill: '#000000' })
+            this.scene.add.text(0, 0, this.name, { fontSize: '27px', fill: '#000000', fontFamily: '"Pixelify Sans"' }),
+            this.scene.add.text(0, 93, this.traits.idCard.district, { fontSize: '27px', fill: '#000000', fontFamily: '"Pixelify Sans"' })
         ])
     }
     breathing(diagnosisOptions) {

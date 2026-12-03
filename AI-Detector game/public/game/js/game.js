@@ -47,6 +47,8 @@ function preload() {
     this.load.audio('game_music', './assets/sounds/game_music.wav');
     this.load.audio('human_diagnosis_sound', './assets/sounds/human_diagnosis_sound.mp3');
     this.load.audio('inspection_report_sound', './assets/sounds/inspection_report_sound.wav');
+    this.load.audio('click', './assets/sounds/click.wav');
+    this.load.audio('breathing', './assets/sounds/breathing.wav');
 
 
     /**
@@ -435,18 +437,44 @@ let roomStatus;
 //SOUNDS
 let buttonPressSound;
 let gameMusic;
-let diagnosisSound;
+let humanDiagnosisSound;
+let aiDiagnosisSound;
+let inspectionReportSound;
+let clickSound;
 function create() {
+    /**
+     * SOUNDS
+     */
     gameMusic = this.sound.add('game_music', {
-        volume: 0.5,
+        volume: 0.2,
         loop: true,
         rate: 1
     });
     buttonPressSound = this.sound.add('button_press', {
+        volume: 0.6,
+        loop: false,
+        rate: 1
+    });
+    humanDiagnosisSound = this.sound.add('human_diagnosis_sound', {
         volume: 1,
         loop: false,
         rate: 1
     });
+    aiDiagnosisSound = this.sound.add('ai_diagnosis_sound', {
+        volume: 1,
+        loop: false,
+        rate: 1
+    });
+    inspectionReportSound = this.sound.add('inspection_report_sound', {
+        volume: 0.2,
+        loop: false,
+        rate: 1
+    })
+    clickSound = this.sound.add('click', {
+        volume: 1,
+        loop: false,
+        rate: 1
+    })
     gameMusic.play();
     this.textures.each((texture) => {
         texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
@@ -465,7 +493,7 @@ function create() {
 
     //Remove all the null screen_names from the fakeusersdataset
     for (let fakeUser of fakeUsersData) {
-        if (fakeUser.screen_name == null) {
+        if (fakeUser.screen_name == null || fakeUser.screen_name == '') {
             fakeUsersData.splice(fakeUsersData.indexOf(fakeUser), 1);
         }
     }
@@ -526,8 +554,7 @@ function create() {
         buttonPressSound.play();
         temperatureMode = value;
     });
-    // // VISITOR TEXT
-    // visitorText = this.add.text(this.scale.width / 1.5, this.scale.height / 3, 'Hello', { fontSize: '32px', fill: '#ffffff' });
+
 
     // MENU
     createDiagnosisMenu.call(this)
@@ -782,7 +809,7 @@ function createDecideButton() {
     ).setOrigin(0.5);
 
     background.on("pointerdown", () => {
-
+        buttonPressSound.play();
         openDecisionMenu.call(this);
 
     });
@@ -873,14 +900,14 @@ function createDecisionMenu() {
     // Button interactions
 
     humanButton.on("pointerdown", () => {
-
+        humanDiagnosisSound.play();
         decideVisitorType.call(this, false);
 
 
     });
 
     aiButton.on("pointerdown", () => {
-
+        aiDiagnosisSound.play();
         decideVisitorType.call(this, true);
 
     });
@@ -975,7 +1002,7 @@ function decideVisitorType(AiDiagnosis) {
 function moveVisitor(targetX) {
 
     let visitor = activeVisitor;
-
+    visitor.stopBreathing();
     // Stop any previous movement tween
     if (visitor.movementTween) {
         visitor.movementTween.stop();
@@ -997,6 +1024,7 @@ function moveVisitor(targetX) {
         ease: "Linear",
 
         onComplete: () => {
+            visitor.stopBobbing();
 
             // Move to the next character after animation
             changeactiveVisitor.call(this);
@@ -1004,6 +1032,7 @@ function moveVisitor(targetX) {
         }
 
     });
+    visitor.resumeBobbing();
 
 }
 function endOfDayReport() {
@@ -1019,6 +1048,7 @@ function endOfDayReport() {
 }
 
 function createEndOfDayReport() {
+    inspectionReportSound.play();
     inspectionReport = this.add.container(this.scale.width / 2, this.scale.height);
     let background = this.add.rectangle(
         0, 0,
@@ -1086,6 +1116,7 @@ function createEndOfDayReport() {
             duration: 400,
             ease: "Cubic.easeOut"
         });
+        buttonPressSound.play();
         // ADD TO NUMBER OF GAMEPLAYS
         numOfGameplays += 1;
         resetVisitorsOfTheDay.call(this);
@@ -1233,7 +1264,7 @@ function createDiagnosisTabs() {
         });
 
         icon.on("pointerdown", () => {
-
+            clickSound.play();
             switchDiagnosisMenu.call(this, tab.id);
 
         });
@@ -1430,7 +1461,7 @@ function createDiagnosisOption(column, option, x, y) {
 
     // CALL SELECT DIAGNOSIS
     image.on("pointerdown", () => {
-
+        clickSound.play();
         selectDiagnosis.call(
             this,
             column.id,

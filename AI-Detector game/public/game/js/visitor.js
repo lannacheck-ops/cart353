@@ -148,7 +148,16 @@ export class Visitor {
         this.bobbingTween = null;
         this.movementTween = null;
         this.breathingTween = null;
-
+        this.walkSound = scene.sound.add('footsteps', {
+            volume: 1.8,
+            loop: true,
+            rate: 0.8
+        });
+        this.breathingSound = scene.sound.add('footsteps', {
+            volume: 1,
+            loop: true,
+            rate: 1
+        });
     }
     destroy() {
         this.sprite.destroy();
@@ -165,10 +174,11 @@ export class Visitor {
 
     // BOBBING ANIMATION
     bobbing() {
+
         if (this.bobbingTween && this.bobbing) {
             return;
         }
-
+        this.walkSound.play();
         this.bobbingTween = this.scene.tweens.add({
             targets: this.sprite,
             y: this.sprite.y + 20,
@@ -190,13 +200,14 @@ export class Visitor {
                 ease: 'Sine.easeInOut',
                 repeat: 1
             });
-
+            this.walkSound.stop();
             this.ready = true;
         }
     }
 
     resumeBobbing() {
         if (this.bobbingTween) {
+            this.walkSound.play();
             this.bobbingTween.resume();
         }
     }
@@ -337,45 +348,73 @@ export class Visitor {
 
     }
     setIDInfo() {
+        if (this.name.length > 11) {
+            this.name = this.name.slice(0, 11);
+        }
         this.IDinfo.add([
-            this.scene.add.text(-5, 0, this.name, { fontSize: '27px', fill: '#000000' }),
+            this.scene.add.text(0, 0, this.name, { fontSize: '27px', fill: '#000000' }),
             this.scene.add.text(0, 93, this.traits.idCard.district, { fontSize: '27px', fill: '#000000' })
         ])
     }
     breathing(diagnosisOptions) {
-        if (this.traits.temperature.normalTemperature == diagnosisOptions.options[0].id) {
-            if (this.breathingTween && this.breathing) {
-                return;
+        if (this.breathingTween && this.breathing) {
+            return;
+        }
+        if (this.isAi == false) {
+            if (this.traits.temperature.normalTemperature == diagnosisOptions.options[0].id) {
+
+                this.breathingSound.play();
+                this.breathingSound.setRate(0.5);
+                this.breathingTween = this.scene.tweens.add({
+                    targets: this.body,
+                    scaleX: 1.05,
+                    scaleY: 1.05,
+                    duration: 800,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: 'Sine.easeInOut'
+                });
             }
-
-            this.breathingTween = this.scene.tweens.add({
-                targets: this.body,
-                scaleX: 1.05,
-                scaleY: 1.05,
-                duration: 800,
-                yoyo: true,
-                repeat: -1,
-                ease: 'Sine.easeInOut'
-            });
-        }
-        else if (this.traits.temperature.normalTemperature == diagnosisOptions.options[1].id) {
-            if (this.breathingTween && this.breathing) {
-                return;
+            else if (this.traits.temperature.normalTemperature == diagnosisOptions.options[1].id || this.traits.temperature.normalTemperature == diagnosisOptions.options[2].id) {
+                this.breathingSound.play();
+                this.breathingSound.setRate(1.6);
+                this.breathingTween = this.scene.tweens.add({
+                    targets: this.body,
+                    scaleX: 1.05,
+                    scaleY: 1.05,
+                    duration: 300,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: 'Sine.easeInOut'
+                });
             }
-
-            this.breathingTween = this.scene.tweens.add({
-                targets: this.body,
-                scaleX: 1.05,
-                scaleY: 1.05,
-                duration: 300,
-                yoyo: true,
-                repeat: -1,
-                ease: 'Sine.easeInOut'
-            });
         }
-        else if (this.traits.temperature.normalTemperature == diagnosisOptions.options[2].id) {
+        // IF THE VISITOR IS AN AI SET ITS BREATHING
+        else {
+            if (this.traits.temperature.normalTemperature == diagnosisOptions.options[0].id || this.traits.temperature.normalTemperature == diagnosisOptions.options[1].id) {
+                this.breathingSound.play();
+                this.breathingSound.setRate(1.6);
+                this.breathingTween = this.scene.tweens.add({
+                    targets: this.body,
+                    scaleX: 1.05,
+                    scaleY: 1.05,
+                    duration: 300,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: 'Sine.easeInOut'
+                });
+            }
+            else if (this.traits.temperature.normalTemperature == diagnosisOptions.options[2].id) {
 
+            }
         }
+
     }
 
+    stopBreathing() {
+        if (this.breathingTween) {
+            this.breathingSound.stop();
+            this.breathingTween.pause();
+        }
+    }
 }

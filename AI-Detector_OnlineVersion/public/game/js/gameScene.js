@@ -6,7 +6,8 @@ export default class GameScene extends Phaser.Scene {
 
     constructor() {
         super("GameScene");
-
+        //UI
+        this.menuButton;
 
         // DATA 
         this.fakeUsersData = [];
@@ -266,6 +267,8 @@ export default class GameScene extends Phaser.Scene {
      * PRELOAD
      */
     preload() {
+        // UI
+        this.load.image("menu", "./assets/UI/icon_menu.png");
         /**
          * SOUNDS
          */
@@ -471,7 +474,7 @@ export default class GameScene extends Phaser.Scene {
             loop: false,
             rate: 1
         })
-        this.gameMusic.play();
+        // this.gameMusic.play();
         this.textures.each((texture) => {
             texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
         });
@@ -545,7 +548,19 @@ export default class GameScene extends Phaser.Scene {
         this.coldButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'coldButtonUnpressed').setScale(8).setDepth(2);
         this.roomStatus = this.add.image(this.scale.width / 2, this.scale.height / 2, 'roomOpen').setScale(8).setDepth(2);
 
-
+        this.menuButton = this.add.image(100, 80, 'menu').setDepth(5).setScale(0.25);
+        this.menuButton.setInteractive({
+            useHandCursor: true
+        })
+        this.menuButton.on("pointerdown", () => {
+            this.scene.start("MenuScene")
+        });
+        this.menuButton.on("pointerout", () => {
+            this.menuButton.setAlpha(1)
+        });
+        this.menuButton.on("pointerover", () => {
+            this.menuButton.setAlpha(0.5);
+        });
         // LISTEN FOR ARDUINO SENSOR VALUES
         // socket.on("this.sensorValue", (value) => {
         //     this.sensorValue = value;

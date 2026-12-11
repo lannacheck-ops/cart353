@@ -1,5 +1,6 @@
 import MenuScene from "./menuScene.js";
 import GameScene from "./gameScene.js";
+import TutorialScene from "./tutorialScene.js"
 
 const config = {
     type: Phaser.AUTO,
@@ -15,7 +16,8 @@ const config = {
 
     scene: [
         MenuScene,
-        GameScene
+        GameScene,
+        TutorialScene
     ]
 };
 document.fonts.load('24px "Pixelify Sans"').then(() => {

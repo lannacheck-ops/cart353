@@ -592,7 +592,7 @@ export default class TutorialScene extends Phaser.Scene {
         this.coldButton = this.add.image(this.scale.width / 2, this.scale.height / 2, 'coldButtonUnpressed').setScale(8).setDepth(2);
         this.roomStatus = this.add.image(this.scale.width / 2, this.scale.height / 2, 'roomOpen').setScale(8).setDepth(2);
 
-        this.menuButton = this.add.image(100, 80, 'menu').setDepth(5).setScale(0.25);
+        this.menuButton = this.add.image(this.scale.width / 1.1, 90, 'menu').setDepth(5).setScale(8);
         this.menuButton.setInteractive({
             useHandCursor: true
         })
@@ -601,9 +601,10 @@ export default class TutorialScene extends Phaser.Scene {
         });
         this.menuButton.on("pointerout", () => {
             this.menuButton.setAlpha(1)
+
         });
         this.menuButton.on("pointerover", () => {
-            this.menuButton.setAlpha(0.5);
+            this.menuButton.setAlpha(0.8);
         });
         // MENU
         this.createDiagnosisMenu.call(this)

@@ -2,9 +2,9 @@
 <img width="1031" height="207" alt="image" src="https://github.com/user-attachments/assets/8416c809-a498-4fe6-b7a9-2f245f6bf30d" />
 
 # CONTEXT
-In a postapocalyptic world where AIs use their physical humanlike form to take over, remaining humans have found refugee in safe zones away from AI bots. 
+In a postapocalyptic world where AI bots have mimicked the physical human form to take over, remaining humans have found refugee in safe zones away from these bots. 
 
-However, AIs don't give up easy. They pose as humans and try to infiltrate these safe zones to take everything humans have ever tried to create for themselves.
+However, AIs don't give up easy. They pose as humans not only physically but behaviourally to try to infiltrate these safe zones in order to take everything humans have ever tried to create for themselves.
 
 That is where the AI Inspector comes in. The Inspector ensures only humans are allowed into the safe zone and *nothing* else.
 

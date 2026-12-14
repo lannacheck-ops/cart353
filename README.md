@@ -60,10 +60,12 @@ With the each advancement of AI technology, it becomes almost impossible to noti
 AI INSPECTOR was heavily inspired by two games: *Quarantine Zone* and *That's Not My Neighbor* 
 
 *Quarantine Zone* is a game set in world following a zombie outbreak where players are put in charge of screening refugees, managing base resources, and holding back the infected.
-<img width="300" height="140" alt="image of Quarantine Zone cover" src="https://github.com/user-attachments/assets/82975d24-c262-4c69-93cc-6cba01cb4925" />
+
+<img width="739" height="415" alt="image" src="https://github.com/user-attachments/assets/acf818a1-90fc-425a-8fc0-b934947b2aea" />
 
 
-*That's Not My Neighbor* is a 2D horror job-simulator game created by Nacho Sama and set in 1955, where you play an apartment building doorman tasked with separating real human tenants from shapeshifting doppelgangers
+*That's Not My Neighbor* is a 2D horror job-simulator game created by Nacho Sama and set in 1955, where you play an apartment building doorman tasked with separating real human tenants from shapeshifting doppelgangers.
+
 <img width="1200" height="497" alt="image of That's Not My Neighbor COver" src="https://github.com/user-attachments/assets/2ddbbf51-841a-4e97-b762-a287d3dfb47c" />
 
 The job simulator aspect of these games as well as the game features heavily inspired AI INSPECTOR. 

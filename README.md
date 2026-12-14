@@ -41,7 +41,7 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 ### TEMPERATURE INSPECTION (ONLY WITH ARDUINO CONTROLLER)
 - Press the push button to switch between hot and cold temperatures
 - Use the knob (potentiometer) to adjust the temperature intensity
-- Observe the visitor reaction and assign their trait in the Diagnosis tab
+- Observe the visitor reaction and assign their trait in the Diagnosis tab  under the Temperature traits category
 
 ### BREATHING INSPECTION 
 - Observe the visitor breathing and assign their trait in the Diagnosis tab under the Temperature traits category
@@ -58,9 +58,16 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 - Game framework: Phaser
 - Alternative controller: Arduino
 
+# ATTRIBUTION
 ## APIS Used
 - Social Media User Data : https://www.kaggle.com/datasets/arindamsahoo/social-media-users/data
 - Fake Social Media User Data : https://www.kaggle.com/datasets/satishkumarprajapati/fake-social-media-account-detection-dataset
+
+## SFX AND MUSIC
+- [Freesound.org](https://freesound.org/)
+
+## ART
+- [LFC.ck](https://www.instagram.com/lfc.ck?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==)
 
 ## Author
 ### Lanna

@@ -492,7 +492,7 @@ export default class GameScene extends Phaser.Scene {
 
         //Remove all the null screen_names from the fakeusersdataset
         for (let fakeUser of this.fakeUsersData) {
-            if (fakeUser.screen_name == null || fakeUser.screen_name == '') {
+            if (fakeUser.screen_name == null || fakeUser.screen_name == ' ') {
                 this.fakeUsersData.splice(this.fakeUsersData.indexOf(fakeUser), 1);
             }
         }
@@ -504,7 +504,8 @@ export default class GameScene extends Phaser.Scene {
         this.socialMediaUsersData = this.convertCSVToJSON.call(this, "this.socialMediaUsersData");
 
         for (let users of this.socialMediaUsersData) {
-            if (users.Name == null || users.Name == '') {
+            if (users.Name == null || users.Name == ' ') {
+                console.log(users)
                 this.socialMediaUsersData.splice(this.socialMediaUsersData.indexOf(users), 1);
             }
         }
@@ -590,6 +591,7 @@ export default class GameScene extends Phaser.Scene {
     }
     //RESET AI this.visitors FOR THE DAY
     resetVisitorsOfTheDay() {
+        // Every two two gameplays icrement the visitor count by 1
         if (this.numOfGameplays % 2 == 0) {
             this.increment += 1;
             this.visitorLimit += this.increment;

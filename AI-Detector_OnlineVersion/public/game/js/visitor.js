@@ -162,6 +162,8 @@ export class Visitor {
     destroy() {
         this.sprite.destroy();
         this.IDContainer.destroy();
+        this.breathingSound.stop();
+        this.walkSound.stop();
     }
     //
     activate() {

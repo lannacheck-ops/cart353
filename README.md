@@ -2,14 +2,16 @@
 <img width="1031" height="207" alt="image" src="https://github.com/user-attachments/assets/8416c809-a498-4fe6-b7a9-2f245f6bf30d" />
 
 # CONTEXT
-In a postapocalyptic world where AI bots have mimicked the physical human form to take over, remaining humans have found refugee in safe zones away from these bots. 
+In a postapocalyptic world where AI bots have achieved to impersonate the human physical form, humans no longer fear being replaced but being terminated.
 
-However, AIs don't give up easy. They pose as humans not only physically but behaviourally to try to infiltrate these safe zones in order to take everything humans have ever tried to create for themselves.
+It is hasn't been easy but the remaining humans have found refugee in safe zones away from these bots. In each of these safe zones, they speak of an Inspector, a person who all the survivors in the camp depend on. 
 
-That is where the AI Inspector comes in. The Inspector ensures only humans are allowed into the safe zone and *nothing* else.
+They say the Inspector's job is to ensure only humans are allowed into the safe zone and *nothing* else. This may seem easy on the surface, but AIs don't play easy. They pose as humans not only physically but behaviourally to try to infiltrate these safe zones in order to take everything humans have ever tried to create for themselves.
+
+That is where the AI Inspector comes in. The Inspector ensure the survival of the human race.
 
 # DESCRIPTION
-AI INSPECTOR is a 2D pixel game where players play as an AI Inspector at the check in point of a safe zone for humans in postapocalyptic world taken over by AI bots. Players are tasked with inspecting each visitor at the checkpoint and making a decision based on the inspection results. This decision dictates te survival of the safe zone so inspect carefully and decide if the visitor is a HUMAN or AI wisely.
+AI INSPECTOR is a 2D pixel game where players play as an AI Inspector at the check in point of a safe zone for humans in postapocalyptic world taken over by AI bots. Players are tasked with inspecting each visitor at the checkpoint and make a decision based on the inspection results. This decision dictates the survival of the safe zone so players must inspect carefully to decide if the visitor is a HUMAN or an AI.
 
 Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detector_OnlineVersion/public/game/game.html 
 
@@ -39,10 +41,14 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 ### TEMPERATURE INSPECTION (ONLY WITH ARDUINO CONTROLLER)
 - Press the push button to switch between hot and cold temperatures
 - Use the knob (potentiometer) to adjust the temperature intensity
-- Observer the visitor reaction and assign their trait in the Diagnosis tab
+- Observe the visitor reaction and assign their trait in the Diagnosis tab
 
 ### BREATHING INSPECTION 
-- Observer the visitor breathing and assign their trait in the Diagnosis tab under the Temperature traits category
+- Observe the visitor breathing and assign their trait in the Diagnosis tab under the Temperature traits category
+
+### DECISION
+- Select at least one trait in the diagnosis tab to display the decision button
+- Click on the Decide button and choose if the visitor is a Human or an AI
 
 ## Technologies Used
 - HTML5, CSS, JavaScript - Structure, interactivity and logic

@@ -50,7 +50,23 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 - Select at least one trait in the diagnosis tab to display the decision button
 - Click on the Decide button and choose if the visitor is a Human or an AI
 
+# MOTIVATIONS
 
+As I was scrolling on my social media feed, I noticed something very disturbing about the type of content I was seeing. I noticed AI generated content was becoming very common and also less noticeable. To start off, I consider myself as someone who is against the use of AI to create art related media and content and because of this, I avoid engaging in content related to AI. However, it is becoming harder and harder to different between AI generated media and human generated media. What is even scarier is that real art gets accused of being AI generated meanwhile some AI art goes under radar. As a social media user, I constantly find myself "inspecting" whether a piece of media is AI or real which can be very exhausting due to the blurred lines between AI generated traits and Human generated traits. 
+
+With the each advancement of AI technology, it becomes almost impossible to notice difference between what is real or what is "fake" and it leads us to constantly have a sense of mistrust of whether the content we consume is truly human made. I wanted to explore these ideas in the form of a game to have players question: just because it seems to have AI likely traits, is it truly and AI ? My goal is not for people to get scared of the AI apocalypse but just to question themselves before they immediately label something as AI or Human.
+
+# INSPIRATIONS
+AI INSPECTOR was heavily inspired by two games: *Quarantine Zone* and *That's Not My Neighbor* 
+
+*Quarantine Zone* is a game set in world following a zombie outbreak where players are put in charge of screening refugees, managing base resources, and holding back the infected.
+<img width="300" height="140" alt="image of Quarantine Zone cover" src="https://github.com/user-attachments/assets/82975d24-c262-4c69-93cc-6cba01cb4925" />
+
+
+*That's Not My Neighbor* is a 2D horror job-simulator game created by Nacho Sama and set in 1955, where you play an apartment building doorman tasked with separating real human tenants from shapeshifting doppelgangers
+<img width="1200" height="497" alt="image of That's Not My Neighbor COver" src="https://github.com/user-attachments/assets/2ddbbf51-841a-4e97-b762-a287d3dfb47c" />
+
+The job simulator aspect of these games as well as the game features heavily inspired AI INSPECTOR. 
 
 # ATTRIBUTION
 

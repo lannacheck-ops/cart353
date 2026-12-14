@@ -2,19 +2,47 @@
 <img width="1031" height="207" alt="image" src="https://github.com/user-attachments/assets/8416c809-a498-4fe6-b7a9-2f245f6bf30d" />
 
 # CONTEXT
-In a postapocalyptic world where AIs use their physical humanlike form to take over, remaining humans have found refugee in safe zones away from AI bots. 
+In a postapocalyptic world where AI bots have mimicked the physical human form to take over, remaining humans have found refugee in safe zones away from these bots. 
 
-However, AIs don't give up easy. They pose as humans and try to infiltrate these safe zones to take everything humans have ever tried to create for themselves.
+However, AIs don't give up easy. They pose as humans not only physically but behaviourally to try to infiltrate these safe zones in order to take everything humans have ever tried to create for themselves.
 
 That is where the AI Inspector comes in. The Inspector ensures only humans are allowed into the safe zone and *nothing* else.
 
-## DESCRIPTION
+# DESCRIPTION
 AI INSPECTOR is a 2D pixel game where players play as an AI Inspector at the check in point of a safe zone for humans in postapocalyptic world taken over by AI bots. Players are tasked with inspecting each visitor at the checkpoint and making a decision based on the inspection results. This decision dictates te survival of the safe zone so inspect carefully and decide if the visitor is a HUMAN or AI wisely.
 
 Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detector_OnlineVersion/public/game/game.html 
 
 <img width="1607" height="865" alt="image" src="https://github.com/user-attachments/assets/1d70ed6b-f6b0-4c9f-9064-c2fb257ad37c" />
 
+# GAMEPLAY
+
+## ADMISSION
+-  Press "ENTER" to admit a new visit, when the room status is open (shown at the top left of the screen)
+
+## INSPECTION
+### DIAGNOSIS TAB
+- Press "D" to open or close the Diagnosis tab (this only works if there is a visitor in the room)
+- Press the thermometer icon to show temperature related traits on the Diagnosis tab
+- Press the id card icon to show id related traits on the Diagnosis tab
+- Click on the images to assign the visitor's traits
+
+### TRAITS
+- Traits on the first row of the Diagnosis tab are Human traits
+- Traits on the second row of the Diagnosis tab are AI likely traits
+- Traits on the last row of the Diagnosis tab are AI traits
+
+### ID INSPECTION
+- Press "I" to open or close the visitor ID (this only works if there is a visitor in the room)
+- Pay close attention to the ID photo, name and district and assign the corresponding trait in the Diagnosis tab under the ID traits category
+
+### TEMPERATURE INSPECTION (ONLY WITH ARDUINO CONTROLLER)
+- Press the push button to switch between hot and cold temperatures
+- Use the knob (potentiometer) to adjust the temperature intensity
+- Observer the visitor reaction and assign their trait in the Diagnosis tab
+
+### BREATHING INSPECTION 
+- Observer the visitor breathing and assign their trait in the Diagnosis tab under the Temperature traits category
 
 ## Technologies Used
 - HTML5, CSS, JavaScript - Structure, interactivity and logic
@@ -22,15 +50,13 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 - Backend framework: Express.js
 - Libraries: SerialPort, ReadlineParser, Socket.IO
 - Game framework: Phaser
+- Alternative controller: Arduino
 
 ## APIS Used
-- SPACE CATALOG : https://spacecatalog.org
-- NASA Image and Video Library: https://images.nasa.gov/#/
+- Social Media User Data : https://www.kaggle.com/datasets/arindamsahoo/social-media-users/data
+- Fake Social Media User Data : https://www.kaggle.com/datasets/satishkumarprajapati/fake-social-media-account-detection-dataset
 
 ## Author
-Lanna
+### Lanna
 
-## Description
-
-[DESCRIPTION](https://github.com/lannacheck-ops/STARBASE-2/blob/main/Project%20Description.md)
 

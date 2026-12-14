@@ -50,6 +50,10 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 - Select at least one trait in the diagnosis tab to display the decision button
 - Click on the Decide button and choose if the visitor is a Human or an AI
 
+
+
+# ATTRIBUTION
+
 ## Technologies Used
 - HTML5, CSS, JavaScript - Structure, interactivity and logic
 - Runtime environment: Node.js
@@ -58,7 +62,6 @@ Project Online Version Link: https://lannacheck-ops.github.io/cart353/AI-Detecto
 - Game framework: Phaser
 - Alternative controller: Arduino
 
-# ATTRIBUTION
 ## APIS Used
 - Social Media User Data : https://www.kaggle.com/datasets/arindamsahoo/social-media-users/data
 - Fake Social Media User Data : https://www.kaggle.com/datasets/satishkumarprajapati/fake-social-media-account-detection-dataset
